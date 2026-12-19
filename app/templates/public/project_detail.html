@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- 1. Project Hero Section -->
+<section class="yc-section" style="padding:3rem 0 2.2rem;">
+  <div class="yc-container">
+    <div style="margin-bottom:1.25rem; font-size:0.9rem; color:var(--text-muted);">
+      <a href="{{ url_for('public.index') }}">الرئيسية</a> /
+      <a href="{{ url_for('public.projects') }}">أعمالنا</a> /
+      <span style="color:var(--text-primary);">{{ project.title }}</span>
+    </div>
+
+    <div class="yc-card" style="padding:1.8rem;">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.3rem;">
+        {% if project.category %}<span class="yc-tag yc-tag-brand">{{ project.category.name }}</span>{% endif %}
+        <span class="yc-tag">{{ project.status_label }}</span>
+        {% if project.project_type %}<span class="yc-tag">{{ project.project_type }}</span>{% endif %}
+        {% if project.is_demo %}<span class="yc-tag yc-tag-demo">مشروع تجريبي للعرض</span>{% endif %}
+      </div>
+
+      <h1 style="font-size:clamp(1.75rem, 3.6vw, 2.75rem); margin:0.2rem 0 0.5rem; line-height:1.25;">{{ project.title }}</h1>
+      <p style="font-size:1.08rem; max-width:74ch;">{{ project.summary }}</p>
+
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin:0.6rem 0 1.2rem;">
+        {% if project.project_url %}
+        <a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" class="yc-btn yc-btn-primary yc-btn-sm">
+          <i data-lucide="external-link" width="16" height="16"></i> زيارة المشروع
+        </a>
+        {% endif %}
+        <a href="{{ url_for('public.custom_project') }}" class="yc-btn {{ 'yc-btn-glass' if project.project_url else 'yc-btn-primary' }} yc-btn-sm">
+          <i data-lucide="rocket" width="16" height="16"></i> اطلب نظاماً مشابهاً
+        </a>
+        <a href="{{ url_for('public.contact') }}" class="yc-btn yc-btn-outline yc-btn-sm">
+          <i data-lucide="message-square" width="16" height="16"></i> استفسر عن المشروع
+        </a>
+      </div>
+
+      <div class="yc-card-media" style="aspect-ratio:16/8.2;">
+        <img src="{{ url_for('static', filename=project.display_cover) }}" alt="{{ project.title }}" onerror="this.src='{{ url_for('static', filename='images/demo-project-1.svg') }}'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Project Overview & 3. Problem & Challenges -->
+<section class="yc-section" style="padding:1.5rem 0 2.5rem;">
+  <div class="yc-container yc-grid-2" style="align-items:start;">
+    <div class="yc-card yc-reveal">
+      <span class="yc-eyebrow"><i data-lucide="file-text" width="14" height="14"></i> نبذة عن المشروع</span>
+      <div class="yc-rich-content">
+        {% if project.overview %}
+          {{ project.overview | safe_rich_html }}
+        {% else %}
+          <p>{{ project.summary }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if project.problem %}
+    <div class="yc-card yc-reveal">
+      <span class="yc-eyebrow"><i data-lucide="alert-triangle" width="14" height="14"></i> المشكلة والتحديات</span>
+      <div class="yc-rich-content">{{ project.problem | safe_rich_html }}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 4. Solutions Provided -->
+{% if project.solutions or project.solution %}
+<section class="yc-section yc-section-tinted" style="padding:3.5rem 0;">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="lightbulb" width="14" height="14"></i> الحلول المقدمة</span>
+        <h2>كيف عالج النظام التحديات التشغيلية</h2>
+        {% if project.solution %}<div class="yc-rich-content" style="margin-top:0.5rem;">{{ project.solution | safe_rich_html }}</div>{% endif %}
+      </div>
+    </div>
+
+    {% if project.solutions %}
+    <div class="yc-grid-3">
+      {% for sol in project.solutions %}
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="{{ sol.icon or 'lightbulb' }}" width="22" height="22"></i></div>
+        <h3>{{ sol.title }}</h3>
+        {% if sol.description %}<p>{{ sol.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- 5. Screenshots Gallery with Lightbox -->
+{% if project.images %}
+<section class="yc-section" style="padding:3.5rem 0;">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="images" width="14" height="14"></i> صور من داخل المشروع</span>
+        <h2>معرض واجهات النظام ولقطات الاستخدام</h2>
+        <p>اضغط على أي صورة لعرضها بالحجم الكامل والتنقل بين اللقطات.</p>
+      </div>
+    </div>
+
+    <div class="yc-shots-grid">
+      {% for img in project.images %}
+      <button type="button" class="yc-shot-card yc-reveal"
+              data-full="{{ url_for('static', filename=img.image_path) }}"
+              data-title="{{ img.title or project.title }}"
+              data-caption="{{ img.caption or '' }}">
+        <div class="yc-shot-frame {{ img.device_type }}">
+          <img src="{{ url_for('static', filename=img.thumb_path or img.image_path) }}" alt="{{ img.title or img.caption or project.title }}" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/demo-project-1.svg') }}'">
+        </div>
+        <div class="yc-shot-info">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong>{{ img.title or 'واجهة النظام' }}</strong>
+            <span class="yc-tag">{{ 'هاتف' if img.device_type == 'mobile' else ('لوحي' if img.device_type == 'tablet' else 'حاسوب') }}</span>
+          </div>
+          {% if img.caption %}<small>{{ img.caption }}</small>{% endif %}
+        </div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 6. Key Features -->
+{% if project.features %}
+<section class="yc-section yc-section-tinted" style="padding:3.5rem 0;">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="sparkles" width="14" height="14"></i> المميزات الرئيسية</span>
+        <h2>أبرز القدرات والوظائف في المشروع</h2>
+      </div>
+    </div>
+    <div class="yc-grid-3">
+      {% for feat in project.features %}
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="{{ feat.icon or 'check-circle-2' }}" width="22" height="22"></i></div>
+        <h3>{{ feat.title }}</h3>
+        {% if feat.description %}<p>{{ feat.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 7. Technologies & 8. Project Information -->
+<section class="yc-section" style="padding:3.5rem 0;">
+  <div class="yc-container">
+    {% if project.tech_list %}
+    <div style="text-align:center; margin-bottom:3rem;">
+      <span class="yc-eyebrow"><i data-lucide="code-2" width="14" height="14"></i> التقنيات المستخدمة</span>
+      <h2 style="margin:0.5rem 0 1.4rem;">البنية التقنية وأدوات التطوير</h2>
+      <div class="yc-tech-strip">
+        {% for tech in project.tech_list %}
+        <span class="yc-tech-pill"><i data-lucide="check" width="14" height="14" style="color:var(--brand);"></i> {{ tech }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="yc-card">
+      <h3 style="margin:0 0 0.9rem;">معلومات المشروع</h3>
+      <div class="yc-project-meta-grid">
+        <div class="yc-meta-tile"><small>حالة المشروع</small><strong>{{ project.status_label }}</strong></div>
+        {% if project.project_type %}<div class="yc-meta-tile"><small>نوع المشروع</small><strong>{{ project.project_type }}</strong></div>{% endif %}
+        {% if project.completion_date %}<div class="yc-meta-tile"><small>تاريخ التنفيذ</small><strong>{{ project.completion_date.strftime('%Y-%m-%d') }}</strong></div>{% endif %}
+        {% if project.development_duration %}<div class="yc-meta-tile"><small>مدة التطوير</small><strong>{{ project.development_duration }}</strong></div>{% endif %}
+        {% if project.supported_platforms %}<div class="yc-meta-tile"><small>المنصات المدعومة</small><strong>{{ project.supported_platforms }}</strong></div>{% endif %}
+        {% if project.show_client_name and project.client_name %}<div class="yc-meta-tile"><small>الجهة المستفيدة</small><strong>{{ project.client_name }}</strong></div>{% endif %}
+        {% if project.project_url %}<div class="yc-meta-tile"><small>رابط المشروع</small><strong><a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--brand);">فتح الرابط ↗</a></strong></div>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Related Projects -->
+{% if related %}
+<section class="yc-section yc-section-tinted" style="padding:3.5rem 0;">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="grid-2x2" width="14" height="14"></i> مشاريع ذات صلة</span>
+        <h2>أعمال أخرى قد تهمك</h2>
+      </div>
+      <a href="{{ url_for('public.projects') }}" class="yc-btn yc-btn-outline yc-btn-sm">كل المشاريع</a>
+    </div>
+    <div class="yc-grid-3">
+      {% for rp in related %}
+      <a href="{{ url_for('public.project_detail', slug=rp.slug) }}" class="yc-project-card">
+        <div class="yc-project-thumb">
+          <img src="{{ url_for('static', filename=rp.display_thumbnail) }}" alt="{{ rp.title }}" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/demo-project-1.svg') }}'">
+        </div>
+        <div class="yc-project-body">
+          {% if rp.category %}<span class="yc-tag yc-tag-brand" style="width:fit-content;">{{ rp.category.name }}</span>{% endif %}
+          <h3 style="font-size:1.08rem;">{{ rp.title }}</h3>
+          <div class="yc-project-cta-inline"><span>اكتشف المشروع</span><i data-lucide="arrow-left" width="15" height="15"></i></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 10. CTA Section -->
+<section class="yc-section">
+  <div class="yc-container">
+    <div class="yc-cta-banner">
+      <span class="yc-eyebrow" style="margin-bottom:0.9rem;"><i data-lucide="rocket" width="14" height="14"></i> ابدأ مشروعك</span>
+      <h2 style="font-size:clamp(1.6rem, 3vw, 2.3rem); margin:0 0 0.75rem;">هل تحتاج إلى نظام مشابه لمشروعك؟</h2>
+      <p style="color:var(--text-secondary); max-width:54ch; margin:0 auto 1.8rem;">شاركنا فكرة مشروعك وسيتواصل معك فريق يمن كود لوضع خطة التنفيذ والتكلفة المناسبة.</p>
+      <div style="display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('public.custom_project') }}" class="yc-btn yc-btn-primary">
+          <i data-lucide="rocket" width="16" height="16"></i> اطلب تطوير نظام مخصص
+        </a>
+        {% set wa_phone = (site_settings.contact_phone or '') | replace('+', '') | replace(' ', '') | replace('-', '') %}
+        <a href="https://wa.me/{{ wa_phone }}" target="_blank" rel="noopener noreferrer" class="yc-btn yc-btn-glass">
+          <i data-lucide="message-circle" width="16" height="16"></i> تواصل عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="yc-lightbox" id="yc-lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل">
+  <button type="button" class="yc-lightbox-btn yc-lb-close" aria-label="إغلاق"><i data-lucide="x" width="22" height="22"></i></button>
+  <button type="button" class="yc-lightbox-btn yc-lb-prev" aria-label="السابقة"><i data-lucide="chevron-right" width="24" height="24"></i></button>
+  <div class="yc-lightbox-inner">
+    <img id="yc-lb-img" src="" alt="">
+    <div class="yc-lightbox-caption">
+      <strong id="yc-lb-title" style="display:block; font-size:1.05rem;"></strong>
+      <small id="yc-lb-caption" style="color:#94a3b8;"></small>
+    </div>
+  </div>
+  <button type="button" class="yc-lightbox-btn yc-lb-next" aria-label="التالية"><i data-lucide="chevron-left" width="24" height="24"></i></button>
+</div>
+{% endblock %}

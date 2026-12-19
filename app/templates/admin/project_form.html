@@ -1,0 +1,213 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}{{ 'تعديل مشروع: ' ~ project.title if project else 'إضافة مشروع جديد' }}{% endblock %}
+{% block extra_css %}
+<style>
+  .rt-wrap { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-surface-solid); }
+  .rt-toolbar { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.45rem 0.6rem; background: var(--bg-surface-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .rt-btn { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 7px; padding: 0.25rem 0.55rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .rt-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .rt-editor { min-height: 130px; padding: 0.8rem 1rem; outline: none; color: var(--text-primary); line-height: 1.75; }
+  .rt-editor:focus { box-shadow: inset 0 0 0 2px var(--brand-soft); }
+  .adm-preview-thumb { max-height: 110px; border-radius: 10px; margin-top: 0.5rem; border: 1px solid var(--border-subtle); }
+</style>
+{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+  <a href="{{ url_for('admin.projects_list') }}" class="yc-btn yc-btn-outline yc-btn-sm">
+    <i data-lucide="arrow-right" width="15" height="15"></i> العودة للمشاريع
+  </a>
+  {% if project and project.is_published %}
+  <a href="{{ url_for('public.project_detail', slug=project.slug) }}" target="_blank" class="yc-btn yc-btn-primary yc-btn-sm">
+    <i data-lucide="external-link" width="15" height="15"></i> معاينة صفحة المشروع
+  </a>
+  {% endif %}
+</div>
+
+<div class="yc-card">
+  <form method="post" enctype="multipart/form-data" id="project-editor-form">
+    {{ form.hidden_tag() }}
+    <h3 style="margin:0 0 0.8rem; color:var(--brand);">1. المعلومات الأساسية</h3>
+    <div class="adm-form-grid">
+      <div class="yc-form-group">{{ form.title.label(class="yc-label") }}{{ form.title(class="yc-input", id="proj-title") }}</div>
+      <div class="yc-form-group">{{ form.slug.label(class="yc-label") }}{{ form.slug(class="yc-input", id="proj-slug", placeholder="يولّد تلقائياً من الاسم (قابل للتعديل)") }}</div>
+      <div class="yc-form-group">{{ form.category_id.label(class="yc-label") }}{{ form.category_id(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.project_type.label(class="yc-label") }}{{ form.project_type(class="yc-input", placeholder="مثال: نظام ERP / منصة تجارة إلكترونية") }}</div>
+      <div class="yc-form-group">{{ form.client_name.label(class="yc-label") }}{{ form.client_name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.status.label(class="yc-label") }}{{ form.status(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.completion_date.label(class="yc-label") }}{{ form.completion_date(class="yc-input", type="date") }}</div>
+      <div class="yc-form-group">{{ form.development_duration.label(class="yc-label") }}{{ form.development_duration(class="yc-input", placeholder="مثال: 10 أسابيع / 3 أشهر") }}</div>
+      <div class="yc-form-group">{{ form.supported_platforms.label(class="yc-label") }}{{ form.supported_platforms(class="yc-input", placeholder="Web, Android, iOS") }}</div>
+      <div class="yc-form-group">{{ form.project_url.label(class="yc-label") }}{{ form.project_url(class="yc-input", placeholder="https://example.com") }}{% for err in form.project_url.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}</div>
+    </div>
+
+    <div class="yc-form-group">{{ form.summary.label(class="yc-label") }}{{ form.summary(class="yc-textarea", rows="2") }}</div>
+
+    <hr style="border:0; border-top:1px solid var(--border-subtle); margin:1.4rem 0;">
+    <h3 style="margin:0 0 0.8rem; color:var(--brand);">2. الصور الرئيسية (Thumbnail & Cover)</h3>
+    <div class="adm-form-grid">
+      <div class="yc-form-group">
+        {{ form.thumbnail_file.label(class="yc-label") }}
+        {{ form.thumbnail_file(class="yc-input") }}
+        {% if project and project.thumbnail_image %}
+        <img src="{{ url_for('static', filename=project.thumbnail_image) }}" class="adm-preview-thumb" alt="Thumbnail">
+        {% endif %}
+      </div>
+      <div class="yc-form-group">
+        {{ form.cover_file.label(class="yc-label") }}
+        {{ form.cover_file(class="yc-input") }}
+        {% if project and project.cover_image %}
+        <img src="{{ url_for('static', filename=project.cover_image) }}" class="adm-preview-thumb" alt="Cover">
+        {% endif %}
+      </div>
+    </div>
+
+    <hr style="border:0; border-top:1px solid var(--border-subtle); margin:1.4rem 0;">
+    <h3 style="margin:0 0 0.8rem; color:var(--brand);">3. التفاصيل التحريرية (محرر نصوص غني)</h3>
+    {% for field, fid in [(form.overview, 'rt-overview'), (form.problem, 'rt-problem'), (form.solution, 'rt-solution')] %}
+    <div class="yc-form-group">
+      {{ field.label(class="yc-label") }}
+      <div class="rt-wrap">
+        <div class="rt-toolbar" data-target="{{ fid }}">
+          <button type="button" class="rt-btn" data-cmd="bold"><b>B</b></button>
+          <button type="button" class="rt-btn" data-cmd="italic"><i>I</i></button>
+          <button type="button" class="rt-btn" data-cmd="formatBlock" data-val="h3">عنوان</button>
+          <button type="button" class="rt-btn" data-cmd="insertUnorderedList">قائمة نقطية</button>
+          <button type="button" class="rt-btn" data-cmd="insertOrderedList">قائمة مرقمة</button>
+          <button type="button" class="rt-btn" data-cmd="createLink">رابط</button>
+          <button type="button" class="rt-btn" data-cmd="insertImage">صورة</button>
+        </div>
+        <div class="rt-editor" id="{{ fid }}-view" contenteditable="true">{{ (field.data or '') | safe_rich_html }}</div>
+      </div>
+      {{ field(id=fid, style="display:none;") }}
+    </div>
+    {% endfor %}
+
+    <hr style="border:0; border-top:1px solid var(--border-subtle); margin:1.4rem 0;">
+    <h3 style="margin:0 0 0.8rem; color:var(--brand);">4. الحلول، المميزات الرئيسية، والتقنيات</h3>
+    <div class="yc-form-group">
+      {{ form.solutions_text.label(class="yc-label") }}
+      {{ form.solutions_text(class="yc-textarea", rows="4", placeholder="أتمتة العمليات | تحويل الطلبات اليومية لمسار رقمي موحد | zap") }}
+      <small style="color:var(--text-muted);">سطر لكل حل: <code>العنوان | الوصف | اسم أيقونة Lucide (اختياري)</code></small>
+    </div>
+    <div class="yc-form-group">
+      {{ form.features_text.label(class="yc-label") }}
+      {{ form.features_text(class="yc-textarea", rows="4", placeholder="تقارير فورية | لوحة إحصائيات متجددة لحظياً | bar-chart-3") }}
+      <small style="color:var(--text-muted);">سطر لكل ميزة: <code>العنوان | الوصف | اسم أيقونة Lucide (اختياري)</code></small>
+    </div>
+    <div class="yc-form-group">
+      {{ form.technologies.label(class="yc-label") }}
+      {{ form.technologies(class="yc-input", placeholder="Python, Flask, PostgreSQL, Flutter, REST API") }}
+    </div>
+
+    <div class="adm-form-grid">
+      <div class="yc-form-group">{{ form.meta_title.label(class="yc-label") }}{{ form.meta_title(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.display_order.label(class="yc-label") }}{{ form.display_order(class="yc-input") }}</div>
+    </div>
+    <div class="yc-form-group">{{ form.meta_description.label(class="yc-label") }}{{ form.meta_description(class="yc-textarea", rows="2") }}</div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:1.3rem; margin:1.1rem 0 1.5rem;">
+      <label class="adm-checkbox">{{ form.is_published() }} منشور في الموقع</label>
+      <label class="adm-checkbox">{{ form.is_featured() }} مشروع مميز (رئيسي)</label>
+      <label class="adm-checkbox">{{ form.show_client_name() }} إظهار اسم العميل</label>
+      <label class="adm-checkbox">{{ form.is_demo() }} بيانات تجريبية (Demo)</label>
+    </div>
+
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <button type="submit" class="yc-btn yc-btn-primary">حفظ بيانات المشروع</button>
+      <a href="{{ url_for('admin.projects_list') }}" class="yc-btn yc-btn-outline">إلغاء</a>
+    </div>
+  </form>
+</div>
+
+{% if project %}
+<div class="yc-card" style="margin-top:1.5rem;">
+  <h3 style="margin:0 0 0.8rem; color:var(--brand);">5. معرض صور المشروع (Screenshots Gallery)</h3>
+  <form method="post" action="{{ url_for('admin.project_gallery_upload', project_id=project.id) }}" enctype="multipart/form-data" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.75rem; margin-bottom:1.3rem; align-items:end;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="yc-form-group" style="margin:0;"><label class="yc-label">الصور (متعددة)</label><input type="file" name="images" multiple class="yc-input" required></div>
+    <div class="yc-form-group" style="margin:0;"><label class="yc-label">عنوان الصورة</label><input type="text" name="title" class="yc-input" placeholder="مثال: لوحة التحكم الرئيسية"></div>
+    <div class="yc-form-group" style="margin:0;"><label class="yc-label">وصف مختصر</label><input type="text" name="caption" class="yc-input" placeholder="وصف اللقطة..."></div>
+    <div class="yc-form-group" style="margin:0;"><label class="yc-label">نوع الواجهة</label><select name="device_type" class="yc-select"><option value="desktop">حاسوب (Desktop)</option><option value="mobile">هاتف (Mobile)</option><option value="tablet">لوحي (Tablet)</option></select></div>
+    <button type="submit" class="yc-btn yc-btn-primary yc-btn-sm">رفع الصور</button>
+  </form>
+
+  <div class="adm-media-grid">
+    {% for img in project.images %}
+    <div class="adm-media-card">
+      <img src="{{ url_for('static', filename=img.thumb_path or img.image_path) }}" alt="{{ img.title or img.caption or project.title }}">
+      <div class="adm-media-meta">
+        <span class="yc-tag">{{ 'هاتف' if img.device_type == 'mobile' else ('لوحي' if img.device_type == 'tablet' else 'حاسوب') }}</span>
+        <form method="post" action="{{ url_for('admin.project_gallery_order', project_id=project.id, image_id=img.id) }}" style="display:flex; flex-direction:column; gap:0.35rem;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="text" name="title" value="{{ img.title or '' }}" class="yc-input" placeholder="عنوان" style="padding:0.35rem 0.5rem; font-size:0.8rem;">
+          <input type="text" name="caption" value="{{ img.caption or '' }}" class="yc-input" placeholder="وصف" style="padding:0.35rem 0.5rem; font-size:0.8rem;">
+          <div style="display:flex; gap:0.35rem;">
+            <input type="number" name="display_order" value="{{ img.display_order }}" class="yc-input" style="width:70px; padding:0.35rem; font-size:0.8rem;" title="الترتيب">
+            <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="flex:1; padding:0.3rem;">حفظ</button>
+          </div>
+        </form>
+        <form method="post" action="{{ url_for('admin.project_gallery_delete', project_id=project.id, image_id=img.id) }}" onsubmit="return confirm('حذف هذه الصورة؟');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="width:100%; color:var(--danger); padding:0.3rem;">حذف</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted); grid-column:1/-1;">لم تُرفع صور داخلية لهذا المشروع بعد.</p>
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="yc-alert yc-alert-info" style="margin-top:1.2rem;">
+  بعد حفظ بيانات المشروع للمرة الأولى سيظهر لك قسم رفع وترتيب معرض صور المشروع (Screenshots Gallery).
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Rich Text editor toolbar wiring
+  document.querySelectorAll('.rt-toolbar').forEach((bar) => {
+    const targetId = bar.getAttribute('data-target');
+    const view = document.getElementById(targetId + '-view');
+    bar.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        view.focus();
+        const cmd = btn.getAttribute('data-cmd');
+        const val = btn.getAttribute('data-val') || null;
+        if (cmd === 'createLink') {
+          const url = prompt('أدخل الرابط (https://...):');
+          if (url) document.execCommand('createLink', false, url);
+        } else if (cmd === 'insertImage') {
+          const url = prompt('أدخل رابط الصورة:');
+          if (url) document.execCommand('insertImage', false, url);
+        } else {
+          document.execCommand(cmd, false, val);
+        }
+      });
+    });
+  });
+
+  // Sync rich text editors back to hidden textareas on submit
+  document.getElementById('project-editor-form').addEventListener('submit', () => {
+    ['rt-overview', 'rt-problem', 'rt-solution'].forEach((id) => {
+      const hidden = document.getElementById(id);
+      const view = document.getElementById(id + '-view');
+      if (hidden && view) hidden.value = view.innerHTML.trim();
+    });
+  });
+
+  // Auto-slug helper (only when slug field is empty or untouched)
+  const titleEl = document.getElementById('proj-title');
+  const slugEl = document.getElementById('proj-slug');
+  if (titleEl && slugEl && !slugEl.value.trim()) {
+    titleEl.addEventListener('input', () => {
+      if (slugEl.dataset.manual) return;
+      slugEl.value = titleEl.value.trim().toLowerCase()
+        .replace(/[^\w\s\u0600-\u06FF-]/g, '')
+        .replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    });
+    slugEl.addEventListener('input', () => { slugEl.dataset.manual = '1'; });
+  }
+</script>
+{% endblock %}

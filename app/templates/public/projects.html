@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="briefcase" width="14" height="14"></i> معرض الأعمال</span>
+    <h1>مشاريعنا السابقة</h1>
+    <p>نماذج من الأنظمة والمنصات والتطبيقات التي طورتها يمن كود لمختلف القطاعات.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container">
+    <div class="yc-filter-bar" style="justify-content:center;">
+      <a href="{{ url_for('public.projects') }}" class="yc-btn yc-btn-sm {{ 'yc-btn-primary' if not active_category else 'yc-btn-outline' }}">الكل</a>
+      {% for cat in categories %}
+      <a href="{{ url_for('public.projects', category=cat.slug) }}"
+         class="yc-btn yc-btn-sm {{ 'yc-btn-primary' if active_category and active_category.id == cat.id else 'yc-btn-outline' }}">
+        {{ cat.name }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="yc-grid-2">
+      {% for project in projects %}
+      <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="yc-project-card yc-reveal">
+        <div class="yc-project-thumb">
+          <img src="{{ url_for('static', filename=project.display_thumbnail) }}" alt="{{ project.title }}" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/demo-project-1.svg') }}'">
+          <div class="yc-project-thumb-overlay">
+            <span class="yc-tag yc-tag-brand">{{ project.category.name if project.category else 'مشروع برمجي' }}</span>
+            <span class="yc-tag" style="background:rgba(3,8,18,0.75); color:#fff;">{{ project.status_label }}</span>
+          </div>
+        </div>
+        <div class="yc-project-body">
+          <div style="display:flex; gap:0.42rem; flex-wrap:wrap;">
+            {% if project.category %}<span class="yc-tag yc-tag-brand">{{ project.category.name }}</span>{% endif %}
+            <span class="yc-tag">{{ project.status_label }}</span>
+            {% if project.is_demo %}<span class="yc-tag yc-tag-demo">نموذج تجريبي</span>{% endif %}
+          </div>
+          <h3 style="margin:0.15rem 0 0;">{{ project.title }}</h3>
+          <p>{{ project.summary }}</p>
+          <div class="yc-project-cta-inline">
+            <span>اكتشف المشروع</span>
+            <i data-lucide="arrow-left" width="16" height="16"></i>
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <div class="yc-card" style="grid-column:1/-1; text-align:center;">لا توجد مشاريع في هذا التصنيف حالياً.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

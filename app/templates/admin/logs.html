@@ -1,0 +1,22 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}سجل نشاطات المسؤولين{% endblock %}
+{% block content %}
+<div class="adm-table-wrap">
+  <table class="adm-table">
+    <thead><tr><th>العملية</th><th>المستخدم</th><th>التفاصيل</th><th>IP</th><th>الوقت</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td><span class="yc-tag">{{ log.action }}</span></td>
+        <td>{{ log.user.username if log.user else '—' }}</td>
+        <td>{{ log.description }}</td>
+        <td dir="ltr">{{ log.ip_address or '—' }}</td>
+        <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center;">لا توجد نشاطات مسجلة.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

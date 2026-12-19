@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="rocket" width="14" height="14"></i> طلب مشروع مخصص</span>
+    <h1>حوّل فكرتك إلى منتج رقمي متكامل</h1>
+    <p>شاركنا تفاصيل مشروعك وسنعد لك دراسة أولية وخطة تنفيذ وعرض سعر واضح.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container" style="max-width:780px;">
+    <div class="yc-card" style="padding:2.2rem;">
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="yc-honeypot">{{ form.website() }}</div>
+        <div class="yc-grid-2">
+          <div class="yc-form-group">
+            {{ form.full_name.label(class="yc-label") }}
+            {{ form.full_name(class="yc-input") }}
+            {% for err in form.full_name.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+          </div>
+          <div class="yc-form-group">
+            {{ form.company_name.label(class="yc-label") }}
+            {{ form.company_name(class="yc-input") }}
+          </div>
+        </div>
+        <div class="yc-grid-2">
+          <div class="yc-form-group">
+            {{ form.phone.label(class="yc-label") }}
+            {{ form.phone(class="yc-input") }}
+            {% for err in form.phone.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+          </div>
+          <div class="yc-form-group">
+            {{ form.email.label(class="yc-label") }}
+            {{ form.email(class="yc-input") }}
+          </div>
+        </div>
+        <div class="yc-grid-2">
+          <div class="yc-form-group">
+            {{ form.budget_range.label(class="yc-label") }}
+            {{ form.budget_range(class="yc-select") }}
+          </div>
+          <div class="yc-form-group">
+            {{ form.timeline.label(class="yc-label") }}
+            {{ form.timeline(class="yc-select") }}
+          </div>
+        </div>
+        <div class="yc-form-group">
+          {{ form.subject.label(class="yc-label") }}
+          {{ form.subject(class="yc-input", placeholder="مثال: نظام إدارة مستودعات ومبيعات") }}
+        </div>
+        <div class="yc-form-group">
+          {{ form.message.label(class="yc-label") }}
+          {{ form.message(class="yc-textarea", rows="5", placeholder="اشرح فكرة المشروع والأهداف والوظائف المطلوبة...") }}
+          {% for err in form.message.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+        </div>
+        <button type="submit" class="yc-btn yc-btn-primary" style="width:100%;">
+          <i data-lucide="rocket" width="17" height="17"></i> إرسال طلب المشروع
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

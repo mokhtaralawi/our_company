@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="box" width="14" height="14"></i> كتالوج المنتجات</span>
+    <h1>المنتجات والأنظمة البرمجية</h1>
+    <p>اكتشف حلولنا الجاهزة القابلة للتخصيص واطلب شراء النظام أو جلسة عرض تجريبي مباشرة.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container">
+    <form method="get" class="yc-filter-bar">
+      <input type="search" name="q" value="{{ q }}" class="yc-input" placeholder="ابحث باسم النظام أو الوصف..." style="flex:1; min-width:220px;">
+      <select name="category" class="yc-select" style="width:auto; min-width:180px;">
+        <option value="">كل التصنيفات</option>
+        {% for cat in categories %}
+        <option value="{{ cat.slug }}" {{ 'selected' if active_category and active_category.id == cat.id }}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <select name="sort" class="yc-select" style="width:auto; min-width:150px;">
+        <option value="latest" {{ 'selected' if sort == 'latest' }}>الأحدث</option>
+        <option value="featured" {{ 'selected' if sort == 'featured' }}>الأكثر تميزاً</option>
+        <option value="price_asc" {{ 'selected' if sort == 'price_asc' }}>الأقل سعراً</option>
+      </select>
+      <button type="submit" class="yc-btn yc-btn-primary yc-btn-sm">
+        <i data-lucide="search" width="15" height="15"></i> تصفية
+      </button>
+    </form>
+
+    {% if products %}
+    <div class="yc-grid-3">
+      {% for product in products %}
+      <article class="yc-card yc-reveal">
+        <div class="yc-card-media">
+          <img src="{{ url_for('static', filename=product.cover_image or 'images/demo-erp.svg') }}" alt="{{ product.name }}" loading="lazy">
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          {% if product.category %}<span class="yc-tag yc-tag-brand">{{ product.category.name }}</span>{% endif %}
+          <span class="yc-tag">{{ product.availability_label }}</span>
+          {% if product.is_featured %}<span class="yc-tag yc-tag-brand">مميز</span>{% endif %}
+          {% if product.is_demo %}<span class="yc-tag yc-tag-demo">نموذج عرض</span>{% endif %}
+        </div>
+        <h3><a href="{{ url_for('public.product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+        <p>{{ product.short_description }}</p>
+        <div class="yc-card-footer">
+          <span class="yc-price">{{ product.formatted_price }}</span>
+          <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="yc-btn yc-btn-outline yc-btn-sm">اكتشف النظام</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if pagination.pages > 1 %}
+    <nav class="yc-pagination" aria-label="ترقيم الصفحات">
+      {% for p in pagination.iter_pages() %}
+        {% if p %}
+          <a href="{{ url_for('public.products', page=p, q=q, category=(active_category.slug if active_category else ''), sort=sort) }}"
+             class="yc-page-link {{ 'active' if p == pagination.page }}">{{ p }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="yc-card" style="text-align:center; padding:3rem;">
+      <p>لم يتم العثور على منتجات مطابقة لخيارات البحث الحالية.</p>
+      <a href="{{ url_for('public.products') }}" class="yc-btn yc-btn-outline yc-btn-sm" style="margin:0 auto;">عرض كل المنتجات</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

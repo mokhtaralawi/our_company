@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="zap" width="14" height="14"></i> خدماتنا التقنية</span>
+    <h1>حلول برمجية مصممة لنجاح أعمالك</h1>
+    <p>من الفكرة والتحليل وحتى الإطلاق والدعم المستمر، نغطي دورة حياة المشروع بالكامل.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container">
+    <div class="yc-grid-2">
+      {% for service in services %}
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="{{ service.icon or 'code-2' }}" width="24" height="24"></i></div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.full_description or service.short_description }}</p>
+        {% if service.features %}
+        <ul style="margin:0.5rem 0 0; padding-inline-start:1.2rem; color:var(--text-secondary);">
+          {% for f in service.features %}
+          <li><strong>{{ f.title }}:</strong> {{ f.description or '' }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="yc-cta-banner" style="margin-top:3.5rem;">
+      <h2 style="margin:0 0 0.7rem;">هل تحتاج إلى خدمة مخصصة لمؤسستك؟</h2>
+      <p style="color:var(--text-secondary); max-width:52ch; margin:0 auto 1.6rem;">شاركنا متطلبات مشروعك وسيتواصل معك مهندسونا بخطة تنفيذ واضحة.</p>
+      <a href="{{ url_for('public.custom_project') }}" class="yc-btn yc-btn-primary">اطلب خدمة الآن</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

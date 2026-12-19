@@ -1,0 +1,36 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إدارة الأسئلة الشائعة{% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <h3 style="margin:0 0 0.8rem;">إضافة سؤال جديد</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="yc-form-group">{{ form.category_id.label(class="yc-label") }}{{ form.category_id(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.product_id.label(class="yc-label") }}{{ form.product_id(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.question.label(class="yc-label") }}{{ form.question(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.answer.label(class="yc-label") }}{{ form.answer(class="yc-textarea", rows="3") }}</div>
+      <label class="adm-checkbox" style="margin-bottom:1rem;">{{ form.is_featured() }} عرض في الصفحة الرئيسية</label>
+      <button type="submit" class="yc-btn yc-btn-primary">إضافة السؤال</button>
+    </form>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>السؤال</th><th>إجراء</th></tr></thead>
+      <tbody>
+        {% for f in faqs %}
+        <tr>
+          <td><strong>{{ f.question }}</strong><div style="font-size:0.82rem; color:var(--text-muted);">{{ f.answer[:100] }}...</div></td>
+          <td>
+            <form method="post" action="{{ url_for('admin.faq_delete', faq_id=f.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

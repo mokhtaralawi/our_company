@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1f24"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="650" cy="390" r="150" fill="#14b8a6" opacity="0.22"/>
+  <rect x="85" y="75" width="630" height="345" rx="22" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.2)"/>
+  <rect x="125" y="120" width="165" height="200" rx="14" fill="rgba(255,255,255,0.14)"/>
+  <rect x="317" y="120" width="165" height="200" rx="14" fill="rgba(45,212,191,0.28)"/>
+  <rect x="510" y="120" width="165" height="200" rx="14" fill="rgba(255,255,255,0.14)"/>
+  <rect x="125" y="345" width="550" height="36" rx="18" fill="rgba(255,255,255,0.12)"/>
+  <text x="400" y="468" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="700" fill="#ccfbf1">Tijara Plus E-Commerce</text>
+</svg>

@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}تفاصيل الطلب: {{ inquiry.reference_code }}{% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">{{ inquiry.full_name }}</h2>
+      <span class="yc-tag yc-tag-brand">{{ inquiry.status_label }}</span>
+    </div>
+    <p style="color:var(--text-muted); margin:0;">{{ inquiry.type_label }} • {{ inquiry.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    <hr style="border:0; border-top:1px solid var(--border-subtle); width:100%;">
+    <div><strong>الهاتف:</strong> <span dir="ltr">{{ inquiry.phone }}</span></div>
+    <div><strong>البريد:</strong> {{ inquiry.email or '—' }}</div>
+    {% if inquiry.company_name %}<div><strong>الشركة:</strong> {{ inquiry.company_name }}</div>{% endif %}
+    {% if inquiry.product %}<div><strong>المنتج المطلوب:</strong> {{ inquiry.product.name }}</div>{% endif %}
+    {% if inquiry.budget_range %}<div><strong>الميزانية:</strong> {{ inquiry.budget_range }}</div>{% endif %}
+    {% if inquiry.timeline %}<div><strong>الإطار الزمني:</strong> {{ inquiry.timeline }}</div>{% endif %}
+    {% if inquiry.subject %}<div><strong>الموضوع:</strong> {{ inquiry.subject }}</div>{% endif %}
+    <div style="background:var(--bg-surface-subtle); padding:1rem; border-radius:12px; white-space:pre-line;">{{ inquiry.message }}</div>
+
+    <form method="post" action="{{ url_for('admin.inquiry_delete', inquiry_id=inquiry.id) }}" onsubmit="return confirm('تأكيد حذف الطلب نهائياً؟');" style="margin-top:0.5rem;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف الطلب</button>
+    </form>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:1.2rem;">
+    <div class="yc-card">
+      <h3 style="margin:0;">تحديث حالة الطلب</h3>
+      <form method="post">
+        {{ status_form.hidden_tag() }}
+        <div class="yc-form-group">{{ status_form.status(class="yc-select") }}</div>
+        <button type="submit" name="update_status" value="1" class="yc-btn yc-btn-primary yc-btn-sm">حفظ الحالة</button>
+      </form>
+    </div>
+
+    <div class="yc-card">
+      <h3 style="margin:0;">الملاحظات الداخلية</h3>
+      <form method="post">
+        {{ note_form.hidden_tag() }}
+        <div class="yc-form-group">{{ note_form.content(class="yc-textarea", rows="3", placeholder="أضف ملاحظة متابعة للفريق...") }}</div>
+        <button type="submit" name="add_note" value="1" class="yc-btn yc-btn-outline yc-btn-sm">إضافة ملاحظة</button>
+      </form>
+      <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:0.8rem;">
+        {% for note in inquiry.notes %}
+        <div style="background:var(--bg-surface-subtle); padding:0.75rem 0.9rem; border-radius:10px; font-size:0.9rem;">
+          <div>{{ note.content }}</div>
+          <small style="color:var(--text-muted);">{{ note.author.full_name if note.author else 'نظام' }} • {{ note.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+        {% else %}
+        <p style="color:var(--text-muted); font-size:0.88rem;">لا توجد ملاحظات بعد.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

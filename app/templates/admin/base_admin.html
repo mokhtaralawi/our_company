@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block page_title %}لوحة التحكم{% endblock %} | {{ site_settings.site_name }} Admin</title>
+  <script>
+    (function(){
+      try {
+        var m = localStorage.getItem('yc_theme_mode') || 'dark';
+        var t = (m === 'system') ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-mode', m);
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="adm-shell">
+    <aside class="adm-sidebar" id="adm-sidebar">
+      <a href="{{ url_for('admin.dashboard') }}" class="yc-brand" style="padding:0.2rem 0.5rem;">
+        <span class="yc-brand-mark"><i data-lucide="layout-dashboard" width="19" height="19"></i></span>
+        <span>{{ site_settings.site_name }} <span class="yc-brand-sub">لوحة الإدارة</span></span>
+      </a>
+
+      <nav>
+        <div class="adm-nav-group-label">عام</div>
+        <ul class="adm-nav-list">
+          <li>
+            <a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">
+              <span class="adm-nav-link-inner"><i data-lucide="home" width="17" height="17"></i> الرئيسية</span>
+            </a>
+          </li>
+          <li>
+            <a class="adm-nav-link {{ 'active' if request.endpoint and 'inquir' in request.endpoint }}" href="{{ url_for('admin.inquiries_list') }}">
+              <span class="adm-nav-link-inner"><i data-lucide="inbox" width="17" height="17"></i> طلبات العملاء</span>
+              {% if unread_inquiries_count > 0 %}<span class="adm-badge-count">{{ unread_inquiries_count }}</span>{% endif %}
+            </a>
+          </li>
+        </ul>
+
+        <div class="adm-nav-group-label" style="margin-top:0.8rem;">الكتالوج والمشاريع</div>
+        <ul class="adm-nav-list">
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint in ('admin.products_list','admin.product_create','admin.product_edit') }}" href="{{ url_for('admin.products_list') }}"><span class="adm-nav-link-inner"><i data-lucide="box" width="17" height="17"></i> المنتجات</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.product_categories' }}" href="{{ url_for('admin.product_categories') }}"><span class="adm-nav-link-inner"><i data-lucide="tags" width="17" height="17"></i> تصنيفات المنتجات</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint in ('admin.projects_list','admin.project_create','admin.project_edit') }}" href="{{ url_for('admin.projects_list') }}"><span class="adm-nav-link-inner"><i data-lucide="briefcase" width="17" height="17"></i> المشاريع والأعمال</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.project_categories' }}" href="{{ url_for('admin.project_categories') }}"><span class="adm-nav-link-inner"><i data-lucide="folder-kanban" width="17" height="17"></i> تصنيفات المشاريع</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint in ('admin.services_list','admin.service_create','admin.service_edit') }}" href="{{ url_for('admin.services_list') }}"><span class="adm-nav-link-inner"><i data-lucide="wrench" width="17" height="17"></i> الخدمات</span></a></li>
+        </ul>
+
+        <div class="adm-nav-group-label" style="margin-top:0.8rem;">المحتوى والوسائط</div>
+        <ul class="adm-nav-list">
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.settings_view' }}" href="{{ url_for('admin.settings_view') }}"><span class="adm-nav-link-inner"><i data-lucide="settings" width="17" height="17"></i> إعدادات الموقع</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.social_links' }}" href="{{ url_for('admin.social_links') }}"><span class="adm-nav-link-inner"><i data-lucide="share-2" width="17" height="17"></i> روابط التواصل</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.faqs_list' }}" href="{{ url_for('admin.faqs_list') }}"><span class="adm-nav-link-inner"><i data-lucide="help-circle" width="17" height="17"></i> الأسئلة الشائعة</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.testimonials_list' }}" href="{{ url_for('admin.testimonials_list') }}"><span class="adm-nav-link-inner"><i data-lucide="quote" width="17" height="17"></i> آراء العملاء</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.media_library' }}" href="{{ url_for('admin.media_library') }}"><span class="adm-nav-link-inner"><i data-lucide="image" width="17" height="17"></i> مكتبة الوسائط</span></a></li>
+        </ul>
+
+        <div class="adm-nav-group-label" style="margin-top:0.8rem;">النظام والأمان</div>
+        <ul class="adm-nav-list">
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.users_list' }}" href="{{ url_for('admin.users_list') }}"><span class="adm-nav-link-inner"><i data-lucide="users" width="17" height="17"></i> المستخدمون</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.roles_list' }}" href="{{ url_for('admin.roles_list') }}"><span class="adm-nav-link-inner"><i data-lucide="shield" width="17" height="17"></i> الأدوار والصلاحيات</span></a></li>
+          <li><a class="adm-nav-link {{ 'active' if request.endpoint == 'admin.activity_logs' }}" href="{{ url_for('admin.activity_logs') }}"><span class="adm-nav-link-inner"><i data-lucide="history" width="17" height="17"></i> سجل النشاطات</span></a></li>
+          <li><a class="adm-nav-link" href="{{ url_for('auth.change_password') }}"><span class="adm-nav-link-inner"><i data-lucide="key-round" width="17" height="17"></i> تغيير كلمة المرور</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" class="yc-mobile-toggle" id="adm-sidebar-toggle" aria-label="القائمة">
+            <i data-lucide="menu" width="18" height="18"></i>
+          </button>
+          <strong style="font-size:1.1rem;">{% block header_title %}{{ self.page_title() }}{% endblock %}</strong>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div class="yc-theme-switch">
+            <button type="button" class="yc-theme-btn" data-set-theme="light" title="فاتح"><i data-lucide="sun" width="15" height="15"></i></button>
+            <button type="button" class="yc-theme-btn" data-set-theme="dark" title="داكن"><i data-lucide="moon" width="15" height="15"></i></button>
+            <button type="button" class="yc-theme-btn" data-set-theme="system" title="النظام"><i data-lucide="monitor" width="15" height="15"></i></button>
+          </div>
+          <a href="{{ url_for('public.index') }}" class="yc-btn yc-btn-outline yc-btn-sm yc-hide-mobile" target="_blank">عرض الموقع</a>
+          <form method="post" action="{{ url_for('auth.logout') }}" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" title="تسجيل الخروج">
+              <i data-lucide="log-out" width="15" height="15"></i>
+            </button>
+          </form>
+        </div>
+      </header>
+
+      <div class="adm-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="yc-alert yc-alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

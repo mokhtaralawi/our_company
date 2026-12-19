@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="help-circle" width="14" height="14"></i> الدعم والمعلومات</span>
+    <h1>الأسئلة الشائعة</h1>
+    <p>إجابات واضحة حول الأنظمة الجاهزة، التراخيص، الدعم الفني، وتطوير المشاريع المخصصة.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container" style="max-width:860px;">
+    {% for item in faqs %}
+    <div class="yc-faq-item">
+      <button type="button" class="yc-faq-btn">
+        <span>{{ item.question }}</span>
+        <i data-lucide="chevron-down" class="yc-faq-chevron" width="18" height="18"></i>
+      </button>
+      <div class="yc-faq-answer">{{ item.answer }}</div>
+    </div>
+    {% else %}
+    <div class="yc-card" style="text-align:center;">لا توجد أسئلة مضافة حالياً.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

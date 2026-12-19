@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إدارة الخدمات{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:flex-end; margin-bottom:1.2rem;">
+  <a href="{{ url_for('admin.service_create') }}" class="yc-btn yc-btn-primary yc-btn-sm"><i data-lucide="plus" width="16" height="16"></i> إضافة خدمة</a>
+</div>
+<div class="adm-table-wrap">
+  <table class="adm-table">
+    <thead><tr><th>الخدمة</th><th>الأيقونة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+    <tbody>
+      {% for s in services %}
+      <tr>
+        <td><strong>{{ s.title }}</strong></td>
+        <td><span class="yc-tag">{{ s.icon }}</span></td>
+        <td><span class="yc-tag {{ 'yc-tag-brand' if s.is_active }}">{{ 'نشطة' if s.is_active else 'مخفية' }}</span></td>
+        <td>
+          <a href="{{ url_for('admin.service_edit', service_id=s.id) }}" class="yc-btn yc-btn-outline yc-btn-sm">تعديل</a>
+          <form method="post" action="{{ url_for('admin.service_delete', service_id=s.id) }}" style="display:inline;" onsubmit="return confirm('حذف الخدمة؟');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

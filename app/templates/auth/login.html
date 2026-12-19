@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-section" style="padding:4.5rem 1rem;">
+  <div class="yc-container" style="max-width:460px;">
+    <div class="yc-card" style="padding:2.2rem;">
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <span class="yc-brand-mark" style="margin:0 auto 0.9rem;"><i data-lucide="shield-check" width="22" height="22"></i></span>
+        <h1 style="font-size:1.5rem; margin:0;">تسجيل دخول الإدارة</h1>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.35rem;">لوحة التحكم الخاصة بمنصة Yemen Code</p>
+      </div>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="yc-form-group">
+          {{ form.identifier.label(class="yc-label") }}
+          {{ form.identifier(class="yc-input", autocomplete="username", placeholder="اسم المستخدم أو البريد") }}
+          {% for err in form.identifier.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+        </div>
+        <div class="yc-form-group">
+          {{ form.password.label(class="yc-label") }}
+          {{ form.password(class="yc-input", autocomplete="current-password", placeholder="••••••••") }}
+          {% for err in form.password.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+        </div>
+        <label class="adm-checkbox" style="margin-bottom:1.2rem; display:inline-flex; gap:0.5rem; align-items:center;">
+          {{ form.remember() }} <span>تذكر تسجيل دخولي</span>
+        </label>
+        <button type="submit" class="yc-btn yc-btn-primary" style="width:100%;">
+          <i data-lucide="log-in" width="17" height="17"></i> دخول آمن
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

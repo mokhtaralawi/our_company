@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="send" width="14" height="14"></i> تواصل معنا</span>
+    <h1>يسعدنا سماع استفسارك</h1>
+    <p>املأ النموذج وسيتواصل معك فريق يمن كود خلال أوقات العمل الرسمية.</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container">
+    <div class="yc-hero-grid">
+      <div class="yc-card" style="gap:1.2rem;">
+        <div style="display:flex; gap:0.85rem; align-items:center;">
+          <div class="yc-icon-box"><i data-lucide="mail" width="20" height="20"></i></div>
+          <div><strong>البريد الإلكتروني</strong><div style="color:var(--text-secondary);">{{ site_settings.contact_email }}</div></div>
+        </div>
+        <div style="display:flex; gap:0.85rem; align-items:center;">
+          <div class="yc-icon-box"><i data-lucide="phone" width="20" height="20"></i></div>
+          <div><strong>الهاتف / واتساب</strong><div dir="ltr" style="color:var(--text-secondary);">{{ site_settings.contact_phone }}</div></div>
+        </div>
+        <div style="display:flex; gap:0.85rem; align-items:center;">
+          <div class="yc-icon-box"><i data-lucide="map-pin" width="20" height="20"></i></div>
+          <div><strong>العنوان</strong><div style="color:var(--text-secondary);">{{ site_settings.contact_address }}</div></div>
+        </div>
+        <div style="display:flex; gap:0.85rem; align-items:center;">
+          <div class="yc-icon-box"><i data-lucide="clock" width="20" height="20"></i></div>
+          <div><strong>ساعات العمل</strong><div style="color:var(--text-secondary);">{{ site_settings.working_hours }}</div></div>
+        </div>
+      </div>
+
+      <div class="yc-card" style="padding:2rem;">
+        <h2 style="margin:0 0 1rem; font-size:1.35rem;">أرسل رسالة أو طلباً</h2>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="yc-honeypot">{{ form.website() }}</div>
+          <div class="yc-form-group">
+            {{ form.full_name.label(class="yc-label") }}
+            {{ form.full_name(class="yc-input", placeholder="الاسم الكامل") }}
+            {% for err in form.full_name.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+          </div>
+          <div class="yc-grid-2">
+            <div class="yc-form-group">
+              {{ form.phone.label(class="yc-label") }}
+              {{ form.phone(class="yc-input", placeholder="+967 ...") }}
+              {% for err in form.phone.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+            </div>
+            <div class="yc-form-group">
+              {{ form.email.label(class="yc-label") }}
+              {{ form.email(class="yc-input", placeholder="example@domain.com") }}
+            </div>
+          </div>
+          <div class="yc-form-group">
+            {{ form.inquiry_type.label(class="yc-label") }}
+            {{ form.inquiry_type(class="yc-select") }}
+          </div>
+          <div class="yc-form-group">
+            {{ form.subject.label(class="yc-label") }}
+            {{ form.subject(class="yc-input", placeholder="موضوع الرسالة") }}
+          </div>
+          <div class="yc-form-group">
+            {{ form.message.label(class="yc-label") }}
+            {{ form.message(class="yc-textarea", rows="4", placeholder="اكتب تفاصيل رسالتك...") }}
+            {% for err in form.message.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+          </div>
+          <button type="submit" class="yc-btn yc-btn-primary" style="width:100%;">
+            <i data-lucide="send" width="16" height="16"></i> إرسال الرسالة
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

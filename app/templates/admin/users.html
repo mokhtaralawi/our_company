@@ -1,0 +1,42 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إدارة المستخدمين{% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <h3 style="margin:0 0 0.8rem;">إنشاء حساب مسؤول</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="yc-form-group">{{ form.full_name.label(class="yc-label") }}{{ form.full_name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.username.label(class="yc-label") }}{{ form.username(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.email.label(class="yc-label") }}{{ form.email(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.role_id.label(class="yc-label") }}{{ form.role_id(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.password.label(class="yc-label") }}{{ form.password(class="yc-input") }}</div>
+      <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+        <label class="adm-checkbox">{{ form.is_active() }} نشط</label>
+        {% if current_user.is_superadmin %}<label class="adm-checkbox">{{ form.is_superadmin() }} مدير عام</label>{% endif %}
+      </div>
+      <button type="submit" class="yc-btn yc-btn-primary">إنشاء الحساب</button>
+    </form>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><strong>{{ u.full_name }}</strong><div style="font-size:0.8rem; color:var(--text-muted);">{{ u.username }} • {{ u.email }}</div></td>
+          <td>{{ 'Superadmin' if u.is_superadmin else (u.role.name if u.role else '—') }}</td>
+          <td><span class="yc-tag {{ 'yc-tag-brand' if u.is_active }}">{{ 'نشط' if u.is_active else 'معطل' }}</span></td>
+          <td>
+            <form method="post" action="{{ url_for('admin.user_toggle', user_id=u.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm">{{ 'تعطيل' if u.is_active else 'تفعيل' }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07222b"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="150" cy="100" r="140" fill="#38bdf8" opacity="0.18"/>
+  <rect x="90" y="80" width="620" height="340" rx="22" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)"/>
+  <path d="M160 250 H280 L320 180 L365 320 L405 230 L440 250 H640" fill="none" stroke="#5eead4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="120" r="24" fill="rgba(94,234,212,0.3)" stroke="#5eead4" stroke-width="3"/>
+  <path d="M400 109 V131 M389 120 H411" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <text x="400" y="468" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="700" fill="#e0f2fe">MediCare Clinic System</text>
+</svg>

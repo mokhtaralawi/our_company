@@ -1,0 +1,24 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}{{ 'تعديل خدمة' if service else 'إضافة خدمة' }}{% endblock %}
+{% block content %}
+<div class="yc-card">
+  <form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="adm-form-grid">
+      <div class="yc-form-group">{{ form.title.label(class="yc-label") }}{{ form.title(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.icon.label(class="yc-label") }}{{ form.icon(class="yc-input", placeholder="code-2, globe, shield-check") }}</div>
+      <div class="yc-form-group">{{ form.display_order.label(class="yc-label") }}{{ form.display_order(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.cover_file.label(class="yc-label") }}{{ form.cover_file(class="yc-input") }}</div>
+    </div>
+    <div class="yc-form-group">{{ form.short_description.label(class="yc-label") }}{{ form.short_description(class="yc-textarea", rows="2") }}</div>
+    <div class="yc-form-group">{{ form.full_description.label(class="yc-label") }}{{ form.full_description(class="yc-textarea", rows="4") }}</div>
+    <div class="yc-form-group">{{ form.features_text.label(class="yc-label") }}{{ form.features_text(class="yc-textarea", rows="4") }}</div>
+    <div style="display:flex; gap:1.2rem; margin:1rem 0;">
+      <label class="adm-checkbox">{{ form.is_active() }} نشطة</label>
+      <label class="adm-checkbox">{{ form.is_featured() }} مميزة في الرئيسية</label>
+    </div>
+    <button type="submit" class="yc-btn yc-btn-primary">حفظ الخدمة</button>
+    <a href="{{ url_for('admin.services_list') }}" class="yc-btn yc-btn-outline">إلغاء</a>
+  </form>
+</div>
+{% endblock %}

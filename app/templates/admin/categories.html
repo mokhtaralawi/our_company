@@ -1,0 +1,40 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <h3 style="margin:0 0 0.8rem;">إضافة تصنيف جديد</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="yc-form-group">{{ form.name.label(class="yc-label") }}{{ form.name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.slug.label(class="yc-label") }}{{ form.slug(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.description.label(class="yc-label") }}{{ form.description(class="yc-textarea", rows="2") }}</div>
+      <div class="yc-form-group">{{ form.display_order.label(class="yc-label") }}{{ form.display_order(class="yc-input") }}</div>
+      <label class="adm-checkbox" style="margin-bottom:1rem;">{{ form.is_active() }} نشط</label>
+      <button type="submit" class="yc-btn yc-btn-primary">إضافة التصنيف</button>
+    </form>
+  </div>
+
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>الاسم</th><th>الرابط</th><th>إجراء</th></tr></thead>
+      <tbody>
+        {% for c in categories %}
+        <tr>
+          <td><strong>{{ c.name }}</strong></td>
+          <td><code>{{ c.slug }}</code></td>
+          <td>
+            <form method="post" action="{{ url_for('admin.product_category_delete' if kind == 'products' else 'admin.project_category_delete', cat_id=c.id) }}" onsubmit="return confirm('حذف التصنيف؟');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" style="text-align:center;">لا توجد تصنيفات بعد.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

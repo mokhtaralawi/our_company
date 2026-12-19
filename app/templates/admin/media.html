@@ -1,0 +1,37 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}مكتبة الوسائط والملفات{% endblock %}
+{% block content %}
+<div class="yc-card" style="margin-bottom:1.5rem;">
+  <h3 style="margin:0 0 0.8rem;">رفع صورة جديدة (تحويل تلقائي إلى WebP + إنشاء صورة مصغرة)</h3>
+  <form method="post" enctype="multipart/form-data" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="file" class="yc-input" style="max-width:260px;" required>
+    <select name="folder" class="yc-select" style="width:auto;">
+      <option value="products">منتجات</option>
+      <option value="projects">مشاريع</option>
+      <option value="services">خدمات</option>
+      <option value="general">عام</option>
+    </select>
+    <input type="text" name="alt_text" class="yc-input" placeholder="وصف بديل للصورة (SEO)" style="max-width:220px;">
+    <button type="submit" class="yc-btn yc-btn-primary yc-btn-sm">رفع الصورة</button>
+  </form>
+</div>
+
+<div class="adm-media-grid">
+  {% for m in items %}
+  <div class="adm-media-card">
+    <img src="{{ url_for('static', filename=m.thumb_path or m.file_path) }}" alt="{{ m.alt_text or m.original_name }}">
+    <div class="adm-media-meta">
+      <strong style="word-break:break-all;">{{ m.original_name }}</strong>
+      <span style="color:var(--text-muted);">{{ m.folder }} • {{ m.width }}×{{ m.height }}</span>
+      <form method="post" action="{{ url_for('admin.media_delete', media_id=m.id) }}" onsubmit="return confirm('حذف الملف؟');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="width:100%; color:var(--danger);">حذف</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="yc-card" style="grid-column:1/-1; text-align:center;">لا توجد ملفات مرفوعة بعد.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}{{ 'تعديل منتج' if product else 'إضافة منتج جديد' }}{% endblock %}
+{% block content %}
+<div class="yc-card">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="adm-form-grid">
+      <div class="yc-form-group">{{ form.name.label(class="yc-label") }}{{ form.name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.slug.label(class="yc-label") }}{{ form.slug(class="yc-input", placeholder="توليد تلقائي إن تُرك فارغاً") }}</div>
+      <div class="yc-form-group">{{ form.category_id.label(class="yc-label") }}{{ form.category_id(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.availability.label(class="yc-label") }}{{ form.availability(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.price.label(class="yc-label") }}{{ form.price(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.currency.label(class="yc-label") }}{{ form.currency(class="yc-select") }}</div>
+      <div class="yc-form-group">{{ form.price_label.label(class="yc-label") }}{{ form.price_label(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.license_type.label(class="yc-label") }}{{ form.license_type(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.version.label(class="yc-label") }}{{ form.version(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.cover_file.label(class="yc-label") }}{{ form.cover_file(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.video_url.label(class="yc-label") }}{{ form.video_url(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.demo_url.label(class="yc-label") }}{{ form.demo_url(class="yc-input") }}</div>
+    </div>
+    <div class="yc-form-group">{{ form.tagline.label(class="yc-label") }}{{ form.tagline(class="yc-input") }}</div>
+    <div class="yc-form-group">{{ form.short_description.label(class="yc-label") }}{{ form.short_description(class="yc-textarea", rows="2") }}</div>
+    <div class="yc-form-group">{{ form.full_description.label(class="yc-label") }}{{ form.full_description(class="yc-textarea", rows="4") }}</div>
+    <div class="yc-form-group">{{ form.requirements.label(class="yc-label") }}{{ form.requirements(class="yc-textarea", rows="2") }}</div>
+    <div class="yc-form-group">{{ form.features_text.label(class="yc-label") }}{{ form.features_text(class="yc-textarea", rows="4", placeholder="عنوان الميزة | وصف مختصر") }}</div>
+    <div class="yc-form-group">{{ form.technologies_text.label(class="yc-label") }}{{ form.technologies_text(class="yc-input", placeholder="Python, Flask, PostgreSQL") }}</div>
+
+    <div class="adm-form-grid">
+      <div class="yc-form-group">{{ form.meta_title.label(class="yc-label") }}{{ form.meta_title(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.display_order.label(class="yc-label") }}{{ form.display_order(class="yc-input") }}</div>
+    </div>
+    <div class="yc-form-group">{{ form.meta_description.label(class="yc-label") }}{{ form.meta_description(class="yc-textarea", rows="2") }}</div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:1.2rem; margin:1rem 0 1.4rem;">
+      <label class="adm-checkbox">{{ form.is_published() }} منشور في الموقع</label>
+      <label class="adm-checkbox">{{ form.is_featured() }} منتج مميز</label>
+      <label class="adm-checkbox">{{ form.has_trial() }} يدعم العرض التجريبي</label>
+      <label class="adm-checkbox">{{ form.is_demo() }} بيانات تجريبية</label>
+    </div>
+
+    <div style="display:flex; gap:0.75rem;">
+      <button type="submit" class="yc-btn yc-btn-primary">حفظ المنتج</button>
+      <a href="{{ url_for('admin.products_list') }}" class="yc-btn yc-btn-outline">إلغاء</a>
+    </div>
+  </form>
+</div>
+
+{% if product %}
+<div class="yc-card" style="margin-top:1.5rem;">
+  <h3 style="margin:0 0 0.8rem;">معرض صور المنتج</h3>
+  <form method="post" action="{{ url_for('admin.product_gallery_upload', product_id=product.id) }}" enctype="multipart/form-data" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="image" class="yc-input" style="max-width:260px;" required>
+    <input type="text" name="caption" class="yc-input" placeholder="وصف الصورة (اختياري)" style="max-width:240px;">
+    <button type="submit" class="yc-btn yc-btn-primary yc-btn-sm">رفع صورة</button>
+  </form>
+  <div class="adm-media-grid">
+    {% for img in product.images %}
+    <div class="adm-media-card">
+      <img src="{{ url_for('static', filename=img.thumb_path or img.image_path) }}" alt="{{ img.caption or '' }}">
+      <div class="adm-media-meta">{{ img.caption or 'بدون وصف' }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

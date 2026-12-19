@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Cinematic Hero Section with 3D Orbital Sphere & Glowing Ring -->
+<section class="yc-hero-cinematic">
+  <div class="yc-orb-stage" aria-hidden="true">
+    <div class="yc-orb-core" id="yc-orb-core">
+      <svg class="yc-orb-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ycRingGrad1" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c8dff5" stop-opacity="0.72"/>
+            <stop offset="50%" stop-color="#5a93ce" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#5ec7b5" stop-opacity="0.58"/>
+          </linearGradient>
+        </defs>
+        <circle cx="300" cy="300" r="250" stroke="url(#ycRingGrad1)" stroke-width="1.5" stroke-dasharray="10 14"/>
+        <circle cx="300" cy="300" r="210" stroke="url(#ycRingGrad1)" stroke-width="1" opacity="0.58"/>
+        <ellipse cx="300" cy="300" rx="250" ry="96" stroke="url(#ycRingGrad1)" stroke-width="1.2" opacity="0.58"/>
+        <circle cx="550" cy="300" r="5" fill="#5ec7b5"/>
+        <circle cx="90" cy="240" r="4" fill="#c8dff5"/>
+      </svg>
+      <svg class="yc-orb-svg-reverse" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="300" r="175" stroke="#8eb4db" stroke-width="1" stroke-dasharray="4 10" opacity="0.4"/>
+        <ellipse cx="300" cy="300" rx="185" ry="260" stroke="#5ec7b5" stroke-width="1" opacity="0.28"/>
+      </svg>
+    </div>
+    <div class="yc-orb-ring-halo"></div>
+    <div class="yc-orb-ring-halo second"></div>
+  </div>
+
+  <div class="yc-container">
+    <div class="yc-hero-center">
+      <span class="yc-badge">
+        <span class="yc-pulse-dot" aria-hidden="true"></span>
+        {{ site_settings.hero_badge or 'حلول برمجية وتقنية متكاملة' }}
+      </span>
+      <h1 class="yc-hero-title">
+        نحوّل أفكارك إلى
+        <span class="yc-gradient-text">حلول برمجية</span>
+        تصنع الفرق
+      </h1>
+      <p class="yc-hero-subtitle">
+        نطور أنظمة ذكية وحلولاً رقمية متكاملة تساعد الشركات والأعمال على النمو والتطور.
+      </p>
+      <div class="yc-hero-cta">
+        <a href="{{ url_for('public.products') }}" class="yc-btn yc-btn-primary">
+          <i data-lucide="layers" width="18" height="18"></i>
+          استكشف منتجاتنا
+        </a>
+        <a href="{{ url_for('public.custom_project') }}" class="yc-btn yc-btn-glass">
+          <i data-lucide="rocket" width="18" height="18"></i>
+          ابدأ مشروعك معنا
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Glassmorphism Deck (Strictly Real Site Data) -->
+    <div class="yc-float-deck">
+      <div class="yc-float-card">
+        <div class="yc-float-top">
+          <span class="yc-float-label">الأنظمة البرمجية</span>
+          <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
+            <i data-lucide="cpu" width="17" height="17"></i>
+          </span>
+        </div>
+        <div class="yc-float-value">{{ featured_products | length }}</div>
+        <span style="font-size:0.82rem; color:var(--text-muted);">منتجات معروضة جاهزة للتخصيص</span>
+      </div>
+
+      <div class="yc-float-card">
+        <div class="yc-float-top">
+          <span class="yc-float-label">الخدمات التقنية</span>
+          <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
+            <i data-lucide="sparkles" width="17" height="17"></i>
+          </span>
+        </div>
+        <div class="yc-float-value">{{ services | length }}</div>
+        <span style="font-size:0.82rem; color:var(--text-muted);">تخصصات تطوير واستشارات</span>
+      </div>
+
+      <div class="yc-float-card">
+        <div class="yc-float-top">
+          <span class="yc-float-label">المشاريع المعروضة</span>
+          <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
+            <i data-lucide="briefcase" width="17" height="17"></i>
+          </span>
+        </div>
+        <div class="yc-float-value">{{ projects | length }}</div>
+        <span style="font-size:0.82rem; color:var(--text-muted);">نماذج وأعمال في المعرض</span>
+      </div>
+
+      <div class="yc-float-card">
+        <div class="yc-float-top">
+          <span class="yc-float-label">مؤشر الخبرة</span>
+          <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
+            <i data-lucide="activity" width="17" height="17"></i>
+          </span>
+        </div>
+        <div class="yc-float-value">{{ site_settings.stats_satisfaction }}</div>
+        <span style="font-size:0.82rem; color:var(--text-muted);">معدل رضا العملاء المستهدف</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Bento Grid Section -->
+<section class="yc-section">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="box" width="14" height="14"></i> المنتجات البرمجية</span>
+        <h2>أنظمة ذكية مصممة لتسريع نمو مؤسستك</h2>
+        <p>كتالوج متكامل من الأنظمة الإدارية والمحاسبية والمنصات الرقمية الجاهزة للتخصيص والتوسع.</p>
+      </div>
+      <a href="{{ url_for('public.products') }}" class="yc-btn yc-btn-outline yc-btn-sm">
+        عرض الكتالوج الكامل <i data-lucide="arrow-left" width="15" height="15"></i>
+      </a>
+    </div>
+
+    <div class="yc-bento-products">
+      {% for product in featured_products %}
+      <article class="yc-card yc-bento-item yc-reveal">
+        <div class="yc-card-media">
+          <img src="{{ url_for('static', filename=product.cover_image or 'images/demo-erp.svg') }}" alt="{{ product.name }}" loading="lazy">
+        </div>
+        <div style="display:flex; gap:0.42rem; flex-wrap:wrap;">
+          {% if product.category %}<span class="yc-tag yc-tag-brand">{{ product.category.name }}</span>{% endif %}
+          <span class="yc-tag">{{ product.availability_label }}</span>
+          {% if product.is_demo %}<span class="yc-tag yc-tag-demo">نموذج عرض</span>{% endif %}
+        </div>
+        <h3><a href="{{ url_for('public.product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+        <p>{{ product.short_description }}</p>
+        <div class="yc-card-footer">
+          <span class="yc-price">{{ product.formatted_price }}</span>
+          <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="yc-btn yc-btn-outline yc-btn-sm">
+            اكتشف النظام <i data-lucide="arrow-left" width="14" height="14"></i>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="yc-section yc-section-tinted">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="zap" width="14" height="14"></i> خدماتنا التقنية</span>
+        <h2>هندسة رقمية متكاملة من الفكرة حتى الإطلاق</h2>
+      </div>
+      <a href="{{ url_for('public.services') }}" class="yc-btn yc-btn-outline yc-btn-sm">جميع الخدمات</a>
+    </div>
+
+    <div class="yc-grid-3">
+      {% for service in services %}
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="{{ service.icon or 'code-2' }}" width="24" height="24"></i></div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.short_description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Projects Showcase -->
+{% if projects %}
+<section class="yc-section">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="layers" width="14" height="14"></i> أعمالنا</span>
+        <h2>مشاريع رقمية بُنيت بدقة وأداء عالٍ</h2>
+      </div>
+      <a href="{{ url_for('public.projects') }}" class="yc-btn yc-btn-outline yc-btn-sm">استعراض كافة الأعمال</a>
+    </div>
+
+    <div class="yc-grid-2">
+      {% for project in projects %}
+      <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="yc-project-card yc-reveal">
+        <div class="yc-project-thumb">
+          <img src="{{ url_for('static', filename=project.display_thumbnail) }}" alt="{{ project.title }}" loading="lazy" onerror="this.src='{{ url_for('static', filename='images/demo-project-1.svg') }}'">
+          <div class="yc-project-thumb-overlay">
+            <span class="yc-tag yc-tag-brand">{{ project.category.name if project.category else 'مشروع برمجي' }}</span>
+            <span class="yc-tag" style="background:rgba(3,8,18,0.75); color:#fff;">{{ project.status_label }}</span>
+          </div>
+        </div>
+        <div class="yc-project-body">
+          <div style="display:flex; gap:0.42rem; flex-wrap:wrap;">
+            {% if project.category %}<span class="yc-tag yc-tag-brand">{{ project.category.name }}</span>{% endif %}
+            <span class="yc-tag">{{ project.status_label }}</span>
+            {% if project.is_demo %}<span class="yc-tag yc-tag-demo">نموذج تجريبي</span>{% endif %}
+          </div>
+          <h3 style="margin:0.15rem 0 0;">{{ project.title }}</h3>
+          <p>{{ project.summary }}</p>
+          <div class="yc-project-cta-inline">
+            <span>اكتشف المشروع</span>
+            <i data-lucide="arrow-left" width="16" height="16"></i>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Why Yemen Code (Bento Grid) -->
+<section class="yc-section yc-section-tinted">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="shield-check" width="14" height="14"></i> لماذا يمن كود؟</span>
+        <h2>معايير هندسية حديثة تمنحك الثقة والاستمرارية</h2>
+      </div>
+    </div>
+
+    <div class="yc-bento-grid">
+      <div class="yc-card yc-bento-wide yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="shield-check" width="24" height="24"></i></div>
+        <h3>أمان وحماية بمستوى مؤسسي</h3>
+        <p>حماية CSRF وXSS، تشفير كلمات المرور، صلاحيات RBAC دقيقة، وسجلات تدقيق كاملة لكل عملية داخل المنصة.</p>
+      </div>
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="database" width="24" height="24"></i></div>
+        <h3>قواعد بيانات اعتمادية</h3>
+        <p>تصميم معياري على PostgreSQL يضمن سلامة المعاملات وقابلية التوسع.</p>
+      </div>
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="smartphone" width="24" height="24"></i></div>
+        <h3>تجربة هاتف متفوقة</h3>
+        <p>واجهات عربية RTL سريعة ومتجاوبة وتدعم أوضاع العرض الثلاثة بسلاسة.</p>
+      </div>
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="headphones" width="24" height="24"></i></div>
+        <h3>دعم فني وتدريب</h3>
+        <p>مرافقة مستمرة لفريقك بعد التسليم مع خطط صيانة وتحديثات دورية.</p>
+      </div>
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="gauge" width="24" height="24"></i></div>
+        <h3>سرعة تنفيذ والتزام</h3>
+        <p>منهجية شفافة بمراحل تسليم محددة وتقارير تقدم واضحة.</p>
+      </div>
+      <div class="yc-card yc-bento-wide yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="trending-up" width="24" height="24"></i></div>
+        <h3>عائد استثمار ملموس</h3>
+        <p>نحوّل العمليات اليدوية المعقدة إلى تدفقات رقمية مؤتمتة تقلل الأخطاء وتضاعف كفاءة فرق العمل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technologies Strip -->
+<section class="yc-section">
+  <div class="yc-container" style="text-align:center;">
+    <span class="yc-eyebrow"><i data-lucide="terminal" width="14" height="14"></i> التقنيات المستخدمة</span>
+    <h2 style="margin:0.65rem 0 2rem;">بيئة تقنية حديثة تضمن الأداء والأمان</h2>
+    <div class="yc-tech-strip yc-reveal">
+      {% for tech in ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Flutter', 'JavaScript ES6+', 'HTML5 / CSS3', 'REST API', 'Docker', 'Nginx', 'Redis', 'Git'] %}
+      <span class="yc-tech-pill">
+        <i data-lucide="check" width="14" height="14" style="color:var(--brand);"></i>
+        {{ tech }}
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+{% if testimonials %}
+<section class="yc-section yc-section-tinted">
+  <div class="yc-container">
+    <div class="yc-section-header">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="quote" width="14" height="14"></i> آراء العملاء</span>
+        <h2>شهادات نعتز بها</h2>
+      </div>
+    </div>
+    <div class="yc-grid-3">
+      {% for t in testimonials %}
+      <div class="yc-card yc-reveal">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--warning); font-weight:800;">{{ '★' * t.rating }}{{ '☆' * (5 - t.rating) }}</span>
+          {% if t.is_demo %}<span class="yc-tag yc-tag-demo">تجريبي</span>{% endif %}
+        </div>
+        <p style="font-size:0.98rem;">"{{ t.content }}"</p>
+        <div class="yc-card-footer" style="flex-direction:column; align-items:flex-start; gap:0.15rem;">
+          <strong>{{ t.client_name }}</strong>
+          <small style="color:var(--text-muted);">{{ t.client_role }}{% if t.company_name %} — {{ t.company_name }}{% endif %}</small>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- FAQs -->
+{% if faqs %}
+<section class="yc-section">
+  <div class="yc-container" style="max-width:860px;">
+    <div class="yc-section-header" style="justify-content:center; text-align:center;">
+      <div>
+        <span class="yc-eyebrow"><i data-lucide="help-circle" width="14" height="14"></i> الأسئلة الشائعة</span>
+        <h2>إجابات سريعة قبل أن تبدأ</h2>
+      </div>
+    </div>
+    {% for item in faqs %}
+    <div class="yc-faq-item">
+      <button type="button" class="yc-faq-btn">
+        <span>{{ item.question }}</span>
+        <i data-lucide="chevron-down" class="yc-faq-chevron" width="18" height="18"></i>
+      </button>
+      <div class="yc-faq-answer">{{ item.answer }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Glowing Final CTA -->
+<section class="yc-section">
+  <div class="yc-container">
+    <div class="yc-cta-banner yc-reveal">
+      <span class="yc-eyebrow" style="margin-bottom:1rem;"><i data-lucide="sparkles" width="14" height="14"></i> لنبدأ معاً</span>
+      <h2 style="font-size:clamp(1.7rem, 3.2vw, 2.5rem); margin:0 0 0.85rem;">هل أنت مستعد لإطلاق نظامك القادم؟</h2>
+      <p style="color:var(--text-secondary); max-width:56ch; margin:0 auto 2rem;">تواصل مع فريق يمن كود للحصول على استشارة تقنية وعرض فني ومالي واضح ومناسب لأهداف شركتك.</p>
+      <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('public.custom_project') }}" class="yc-btn yc-btn-primary">
+          <i data-lucide="rocket" width="17" height="17"></i>
+          ابدأ مشروعك الآن
+        </a>
+        <a href="{{ url_for('public.contact') }}" class="yc-btn yc-btn-glass">
+          <i data-lucide="send" width="16" height="16"></i>
+          تواصل معنا
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

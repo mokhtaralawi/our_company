@@ -1,0 +1,33 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}الأدوار والصلاحيات (RBAC){% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <h3 style="margin:0 0 0.8rem;">إضافة دور وظيفي</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="yc-form-group">{{ form.name.label(class="yc-label") }}{{ form.name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.description.label(class="yc-label") }}{{ form.description(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.permission_ids.label(class="yc-label") }}{{ form.permission_ids(class="yc-select", style="min-height:170px;") }}</div>
+      <button type="submit" class="yc-btn yc-btn-primary">حفظ الدور</button>
+    </form>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>الدور</th><th>الصلاحيات</th></tr></thead>
+      <tbody>
+        {% for r in roles %}
+        <tr>
+          <td><strong>{{ r.name }}</strong><div style="font-size:0.8rem; color:var(--text-muted);">{{ r.slug }}</div></td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+              {% for p in r.permissions %}<span class="yc-tag">{{ p.name }}</span>{% endfor %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

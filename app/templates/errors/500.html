@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-section" style="text-align:center; padding:6rem 1rem;">
+  <div class="yc-container">
+    <div style="font-size:4.5rem; font-weight:800; color:var(--danger); line-height:1;">500</div>
+    <h1 style="margin:1rem 0 0.6rem;">حدث خطأ غير متوقع</h1>
+    <p style="color:var(--text-secondary); max-width:46ch; margin:0 auto 2rem;">نعمل على معالجة المشكلة. يرجى إعادة المحاولة بعد قليل أو التواصل معنا.</p>
+    <a href="{{ url_for('public.index') }}" class="yc-btn yc-btn-primary">العودة للرئيسية</a>
+  </div>
+</section>
+{% endblock %}

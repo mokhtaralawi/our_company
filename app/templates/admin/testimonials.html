@@ -1,0 +1,37 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إدارة آراء العملاء{% endblock %}
+{% block content %}
+<div class="yc-grid-2" style="align-items:start;">
+  <div class="yc-card">
+    <h3 style="margin:0 0 0.8rem;">إضافة رأي عميل</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="yc-form-group">{{ form.client_name.label(class="yc-label") }}{{ form.client_name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.client_role.label(class="yc-label") }}{{ form.client_role(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.company_name.label(class="yc-label") }}{{ form.company_name(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.rating.label(class="yc-label") }}{{ form.rating(class="yc-input") }}</div>
+      <div class="yc-form-group">{{ form.content.label(class="yc-label") }}{{ form.content(class="yc-textarea", rows="3") }}</div>
+      <button type="submit" class="yc-btn yc-btn-primary">حفظ التقييم</button>
+    </form>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>العميل</th><th>التقييم</th><th>إجراء</th></tr></thead>
+      <tbody>
+        {% for t in testimonials %}
+        <tr>
+          <td><strong>{{ t.client_name }}</strong><div style="font-size:0.82rem; color:var(--text-muted);">{{ t.company_name or '' }}</div></td>
+          <td>{{ '★' * t.rating }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.testimonial_delete', item_id=t.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

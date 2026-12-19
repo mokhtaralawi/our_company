@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1d2c"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="180" fill="#2dd4bf" opacity="0.1"/>
+  <polygon points="400,120 580,200 400,280 220,200" fill="rgba(45,212,191,0.3)" stroke="#5eead4" stroke-width="4"/>
+  <path d="M275 235 V320 C275 350 525 350 525 320 V235" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+  <text x="400" y="468" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="700" fill="#ccfbf1">Academy Smart LMS</text>
+</svg>

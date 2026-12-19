@@ -1,0 +1,25 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إعدادات الموقع ومحتوى الصفحة الرئيسية{% endblock %}
+{% block content %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for group_name, items in groups.items() %}
+  <div class="yc-card" style="margin-bottom:1.25rem;">
+    <h3 style="margin:0 0 1rem; color:var(--brand);">{{ group_name | upper }}</h3>
+    <div class="adm-form-grid">
+      {% for item in items %}
+      <div class="yc-form-group" style="{{ 'grid-column:1/-1;' if item.type == 'textarea' }}">
+        <label class="yc-label" for="{{ item.key }}">{{ item.label }}</label>
+        {% if item.type == 'textarea' %}
+        <textarea id="{{ item.key }}" name="{{ item.key }}" class="yc-textarea" rows="3">{{ item.value }}</textarea>
+        {% else %}
+        <input id="{{ item.key }}" name="{{ item.key }}" type="text" class="yc-input" value="{{ item.value }}">
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <button type="submit" class="yc-btn yc-btn-primary">حفظ جميع الإعدادات</button>
+</form>
+{% endblock %}

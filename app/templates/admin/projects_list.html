@@ -1,0 +1,33 @@
+{% extends "admin/base_admin.html" %}
+{% block page_title %}إدارة المشاريع والأعمال{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:flex-end; margin-bottom:1.2rem;">
+  <a href="{{ url_for('admin.project_create') }}" class="yc-btn yc-btn-primary yc-btn-sm">
+    <i data-lucide="plus" width="16" height="16"></i> إضافة مشروع جديد
+  </a>
+</div>
+<div class="adm-table-wrap">
+  <table class="adm-table">
+    <thead><tr><th>المشروع</th><th>التصنيف</th><th>العميل</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+    <tbody>
+      {% for p in projects %}
+      <tr>
+        <td><strong>{{ p.title }}</strong>{% if p.is_demo %} <span class="yc-tag yc-tag-demo">تجريبي</span>{% endif %}</td>
+        <td>{{ p.category.name if p.category else '—' }}</td>
+        <td>{{ p.client_name or '—' }}</td>
+        <td><span class="yc-tag">{{ p.status_label }}</span></td>
+        <td style="white-space:nowrap;">
+          <a href="{{ url_for('admin.project_edit', project_id=p.id) }}" class="yc-btn yc-btn-outline yc-btn-sm">تعديل</a>
+          <form method="post" action="{{ url_for('admin.project_delete', project_id=p.id) }}" style="display:inline;" onsubmit="return confirm('حذف المشروع؟');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد مشاريع بعد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

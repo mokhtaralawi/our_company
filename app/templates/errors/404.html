@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-section" style="text-align:center; padding:6rem 1rem;">
+  <div class="yc-container">
+    <div style="font-size:4.5rem; font-weight:800; color:var(--brand); line-height:1;">404</div>
+    <h1 style="margin:1rem 0 0.6rem;">الصفحة غير موجودة</h1>
+    <p style="color:var(--text-secondary); max-width:46ch; margin:0 auto 2rem;">ربما تم نقل الصفحة أو حذفها. يمكنك العودة إلى الصفحة الرئيسية أو استعراض منتجاتنا.</p>
+    <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+      <a href="{{ url_for('public.index') }}" class="yc-btn yc-btn-primary">العودة للرئيسية</a>
+      <a href="{{ url_for('public.products') }}" class="yc-btn yc-btn-outline">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-section">
+  <div class="yc-container">
+    <div style="margin-bottom:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+      <a href="{{ url_for('public.index') }}">الرئيسية</a> /
+      <a href="{{ url_for('public.products') }}">المنتجات</a> /
+      <span style="color:var(--text-primary);">{{ product.name }}</span>
+    </div>
+
+    <div class="yc-hero-grid" style="align-items:start;">
+      <div>
+        <div class="yc-card" style="padding:0.9rem;">
+          <div class="yc-card-media" style="aspect-ratio:16/10;">
+            <img id="yc-gallery-main" src="{{ url_for('static', filename=product.cover_image or 'images/demo-erp.svg') }}" alt="{{ product.name }}">
+          </div>
+          {% if product.images %}
+          <div class="yc-gallery-thumbs">
+            {% if product.cover_image %}
+            <button type="button" class="yc-gallery-thumb active" data-src="{{ url_for('static', filename=product.cover_image) }}">
+              <img src="{{ url_for('static', filename=product.cover_image) }}" alt="{{ product.name }}">
+            </button>
+            {% endif %}
+            {% for img in product.images %}
+            <button type="button" class="yc-gallery-thumb" data-src="{{ url_for('static', filename=img.image_path) }}">
+              <img src="{{ url_for('static', filename=img.thumb_path or img.image_path) }}" alt="{{ img.caption or product.name }}">
+            </button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="yc-card" style="margin-top:1.4rem;">
+          <h2 style="margin:0 0 0.5rem;">نظرة شاملة عن النظام</h2>
+          <p style="white-space:pre-line;">{{ product.full_description or product.short_description }}</p>
+
+          {% if product.features %}
+          <h3 style="margin-top:1.2rem;">المميزات والوظائف الأساسية</h3>
+          <div class="yc-grid-2">
+            {% for feat in product.features %}
+            <div style="background:var(--bg-surface-subtle); padding:1rem; border-radius:12px; border:1px solid var(--border-subtle);">
+              <strong style="display:flex; align-items:center; gap:0.4rem; color:var(--brand);">
+                <i data-lucide="check-circle-2" width="16" height="16"></i> {{ feat.title }}
+              </strong>
+              {% if feat.description %}<p style="font-size:0.88rem; margin-top:0.35rem;">{{ feat.description }}</p>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if product.requirements %}
+          <h3 style="margin-top:1.2rem;">المتطلبات التشغيلية</h3>
+          <p>{{ product.requirements }}</p>
+          {% endif %}
+
+          {% if product.technologies %}
+          <h3 style="margin-top:1.2rem;">التقنيات المستخدمة</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            {% for tech in product.technologies %}
+            <span class="yc-tag yc-tag-brand">{{ tech.name }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        {% if product_faqs %}
+        <div style="margin-top:1.5rem;">
+          <h3>الأسئلة الشائعة حول المنتج</h3>
+          {% for item in product_faqs %}
+          <div class="yc-faq-item">
+            <button type="button" class="yc-faq-btn">
+              <span>{{ item.question }}</span>
+              <i data-lucide="chevron-down" class="yc-faq-chevron" width="18" height="18"></i>
+            </button>
+            <div class="yc-faq-answer">{{ item.answer }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Sticky Order / Demo Panel -->
+      <aside style="position:sticky; top:96px;">
+        <div class="yc-card">
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            {% if product.category %}<span class="yc-tag yc-tag-brand">{{ product.category.name }}</span>{% endif %}
+            <span class="yc-tag">{{ product.availability_label }}</span>
+            {% if product.version %}<span class="yc-tag">{{ product.version }}</span>{% endif %}
+            {% if product.is_demo %}<span class="yc-tag yc-tag-demo">نموذج عرض</span>{% endif %}
+          </div>
+          <h1 style="font-size:1.75rem; margin:0.2rem 0;">{{ product.name }}</h1>
+          {% if product.tagline %}<p>{{ product.tagline }}</p>{% endif %}
+
+          <div style="padding:1rem; border-radius:14px; background:var(--bg-surface-subtle); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.84rem; color:var(--text-muted);">التسعير</div>
+            <div class="yc-price" style="font-size:1.5rem;">{{ product.formatted_price }}</div>
+            {% if product.license_type %}<div style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.25rem;">{{ product.license_type }}</div>{% endif %}
+          </div>
+
+          {% if product.video_url %}
+          <a href="{{ product.video_url }}" target="_blank" rel="noopener noreferrer" class="yc-btn yc-btn-outline yc-btn-sm">
+            <i data-lucide="play-circle" width="16" height="16"></i> مشاهدة فيديو توضيحي
+          </a>
+          {% endif %}
+
+          <hr style="border:0; border-top:1px solid var(--border-subtle); width:100%; margin:0.4rem 0;">
+          <h3 style="font-size:1.1rem; margin:0;">طلب شراء أو عرض تجريبي</h3>
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="yc-honeypot">{{ form.website() }}</div>
+            {{ form.product_id() }}
+            <div class="yc-form-group">
+              {{ form.inquiry_type.label(class="yc-label") }}
+              {{ form.inquiry_type(class="yc-select") }}
+            </div>
+            <div class="yc-form-group">
+              {{ form.full_name.label(class="yc-label") }}
+              {{ form.full_name(class="yc-input", placeholder="الاسم الكامل") }}
+              {% for err in form.full_name.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+            </div>
+            <div class="yc-form-group">
+              {{ form.phone.label(class="yc-label") }}
+              {{ form.phone(class="yc-input", placeholder="+967 ...") }}
+              {% for err in form.phone.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+            </div>
+            <div class="yc-form-group">
+              {{ form.email.label(class="yc-label") }}
+              {{ form.email(class="yc-input", placeholder="example@company.com") }}
+            </div>
+            <div class="yc-form-group">
+              {{ form.message.label(class="yc-label") }}
+              {{ form.message(class="yc-textarea", rows="3", placeholder="اذكر عدد المستخدمين أو المتطلبات الخاصة...") }}
+              {% for err in form.message.errors %}<small style="color:var(--danger);">{{ err }}</small>{% endfor %}
+            </div>
+            <button type="submit" class="yc-btn yc-btn-primary" style="width:100%;">
+              <i data-lucide="send" width="16" height="16"></i> إرسال الطلب الآن
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    {% if related_products %}
+    <div style="margin-top:4rem;">
+      <h2 style="margin-bottom:1.5rem;">منتجات مشابهة قد تهمك</h2>
+      <div class="yc-grid-3">
+        {% for rp in related_products %}
+        <article class="yc-card">
+          <div class="yc-card-media">
+            <img src="{{ url_for('static', filename=rp.cover_image or 'images/demo-erp.svg') }}" alt="{{ rp.name }}" loading="lazy">
+          </div>
+          <h3><a href="{{ url_for('public.product_detail', slug=rp.slug) }}">{{ rp.name }}</a></h3>
+          <p>{{ rp.short_description }}</p>
+          <div class="yc-card-footer">
+            <span class="yc-price">{{ rp.formatted_price }}</span>
+            <a href="{{ url_for('public.product_detail', slug=rp.slug) }}" class="yc-btn yc-btn-outline yc-btn-sm">التفاصيل</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

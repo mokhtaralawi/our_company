@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="yc-page-hero">
+  <div class="yc-container">
+    <span class="yc-eyebrow"><i data-lucide="compass" width="14" height="14"></i> من نحن</span>
+    <h1>{{ site_settings.site_name }} | {{ site_settings.site_name_ar }}</h1>
+    <p>{{ site_settings.about_summary }}</p>
+  </div>
+</section>
+
+<section class="yc-section" style="padding-top:1.5rem;">
+  <div class="yc-container" style="max-width:980px;">
+    <div class="yc-grid-2">
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="eye" width="24" height="24"></i></div>
+        <h3>رؤيتنا</h3>
+        <p>{{ site_settings.about_vision }}</p>
+      </div>
+      <div class="yc-card yc-reveal">
+        <div class="yc-icon-box"><i data-lucide="target" width="24" height="24"></i></div>
+        <h3>رسالتنا</h3>
+        <p>{{ site_settings.about_mission }}</p>
+      </div>
+    </div>
+
+    <div class="yc-cta-banner yc-reveal" style="margin-top:3rem;">
+      <h2 style="margin:0 0 0.65rem;">جاهز لبدء رحلة التحول الرقمي؟</h2>
+      <p style="color:var(--text-secondary); margin:0 auto 1.6rem; max-width:50ch;">تحدث مع مهندسينا لمناقشة احتياجات مؤسستك وبناء الحل التقني الأنسب.</p>
+      <a href="{{ url_for('public.contact') }}" class="yc-btn yc-btn-primary">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
