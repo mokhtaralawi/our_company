@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="{{ lang }}" dir="{{ text_dir }}" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,34 +65,38 @@
           </span>
         </a>
 
-        <nav aria-label="القائمة الرئيسية">
+        <nav aria-label="Main navigation">
           <ul class="yc-nav-links" id="yc-nav-links">
-            <li><a href="{{ url_for('public.index') }}" class="{{ 'active' if request.endpoint == 'public.index' }}">الرئيسية</a></li>
-            <li><a href="{{ url_for('public.products') }}" class="{{ 'active' if request.endpoint and 'product' in request.endpoint }}">المنتجات البرمجية</a></li>
-            <li><a href="{{ url_for('public.services') }}" class="{{ 'active' if request.endpoint == 'public.services' }}">خدماتنا</a></li>
-            <li><a href="{{ url_for('public.projects') }}" class="{{ 'active' if request.endpoint and 'project' in request.endpoint and request.endpoint != 'public.custom_project' }}">أعمالنا</a></li>
-            <li><a href="{{ url_for('public.about') }}" class="{{ 'active' if request.endpoint == 'public.about' }}">من نحن</a></li>
-            <li><a href="{{ url_for('public.faq') }}" class="{{ 'active' if request.endpoint == 'public.faq' }}">الأسئلة الشائعة</a></li>
-            <li class="yc-show-mobile-only" style="display:none;"><a href="{{ url_for('public.contact') }}">تواصل معنا</a></li>
+            <li><a href="{{ url_for('public.index') }}" class="{{ 'active' if request.endpoint == 'public.index' }}">{{ t('nav_home') }}</a></li>
+            <li><a href="{{ url_for('public.products') }}" class="{{ 'active' if request.endpoint and 'product' in request.endpoint }}">{{ t('nav_products') }}</a></li>
+            <li><a href="{{ url_for('public.services') }}" class="{{ 'active' if request.endpoint == 'public.services' }}">{{ t('nav_services') }}</a></li>
+            <li><a href="{{ url_for('public.projects') }}" class="{{ 'active' if request.endpoint and 'project' in request.endpoint and request.endpoint != 'public.custom_project' }}">{{ t('nav_projects') }}</a></li>
+            <li><a href="{{ url_for('public.about') }}" class="{{ 'active' if request.endpoint == 'public.about' }}">{{ t('nav_about') }}</a></li>
+            <li><a href="{{ url_for('public.faq') }}" class="{{ 'active' if request.endpoint == 'public.faq' }}">{{ t('nav_faq') }}</a></li>
           </ul>
         </nav>
 
         <div class="yc-nav-actions">
-          <div class="yc-theme-switch" role="group" aria-label="تبديل وضع العرض">
-            <button type="button" class="yc-theme-btn" data-set-theme="light" title="الوضع الفاتح" aria-label="الوضع الفاتح">
+          <a href="{{ url_for('public.set_language', lang_code=t('switch_lang_code')) }}" class="yc-btn yc-btn-outline yc-btn-sm" style="padding:0.36rem 0.72rem; font-size:0.8rem;" title="Switch Language">
+            <i data-lucide="globe" width="14" height="14"></i>
+            {{ t('switch_lang_label') }}
+          </a>
+
+          <div class="yc-theme-switch" role="group" aria-label="Theme Mode">
+            <button type="button" class="yc-theme-btn" data-set-theme="light" title="{{ t('theme_light') }}" aria-label="{{ t('theme_light') }}">
               <i data-lucide="sun" width="15" height="15"></i>
             </button>
-            <button type="button" class="yc-theme-btn" data-set-theme="dark" title="الوضع الداكن" aria-label="الوضع الداكن">
+            <button type="button" class="yc-theme-btn" data-set-theme="dark" title="{{ t('theme_dark') }}" aria-label="{{ t('theme_dark') }}">
               <i data-lucide="moon" width="15" height="15"></i>
             </button>
-            <button type="button" class="yc-theme-btn" data-set-theme="system" title="وضع النظام" aria-label="وضع النظام">
+            <button type="button" class="yc-theme-btn" data-set-theme="system" title="{{ t('theme_system') }}" aria-label="{{ t('theme_system') }}">
               <i data-lucide="monitor" width="15" height="15"></i>
             </button>
           </div>
 
           <a href="{{ url_for('public.contact') }}" class="yc-btn yc-btn-primary yc-btn-sm yc-hide-mobile">
             <i data-lucide="send" width="14" height="14"></i>
-            تواصل معنا
+            {{ t('nav_contact') }}
           </a>
 
           <button type="button" class="yc-mobile-toggle" id="yc-mobile-toggle" aria-label="فتح القائمة">
@@ -142,29 +146,29 @@
         </div>
 
         <div>
-          <h4>روابط سريعة</h4>
+          <h4>{{ t('footer_quick_links') }}</h4>
           <ul>
-            <li><a href="{{ url_for('public.index') }}">الرئيسية</a></li>
-            <li><a href="{{ url_for('public.products') }}">المنتجات البرمجية</a></li>
-            <li><a href="{{ url_for('public.projects') }}">أعمالنا</a></li>
-            <li><a href="{{ url_for('public.services') }}">خدماتنا</a></li>
-            <li><a href="{{ url_for('public.about') }}">من نحن</a></li>
+            <li><a href="{{ url_for('public.index') }}">{{ t('nav_home') }}</a></li>
+            <li><a href="{{ url_for('public.products') }}">{{ t('nav_products') }}</a></li>
+            <li><a href="{{ url_for('public.projects') }}">{{ t('nav_projects') }}</a></li>
+            <li><a href="{{ url_for('public.services') }}">{{ t('nav_services') }}</a></li>
+            <li><a href="{{ url_for('public.about') }}">{{ t('nav_about') }}</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>الدعم والسياسات</h4>
+          <h4>{{ t('footer_support') }}</h4>
           <ul>
-            <li><a href="{{ url_for('public.custom_project') }}">اطلب مشروعاً مخصصاً</a></li>
-            <li><a href="{{ url_for('public.faq') }}">الأسئلة الشائعة</a></li>
-            <li><a href="{{ url_for('public.privacy') }}">سياسة الخصوصية</a></li>
-            <li><a href="{{ url_for('public.terms') }}">شروط الاستخدام</a></li>
-            <li><a href="{{ url_for('auth.login') }}">دخول الإدارة</a></li>
+            <li><a href="{{ url_for('public.custom_project') }}">{{ t('nav_custom_project') }}</a></li>
+            <li><a href="{{ url_for('public.faq') }}">{{ t('nav_faq') }}</a></li>
+            <li><a href="{{ url_for('public.privacy') }}">{{ t('nav_privacy') }}</a></li>
+            <li><a href="{{ url_for('public.terms') }}">{{ t('nav_terms') }}</a></li>
+            <li><a href="{{ url_for('auth.login') }}">{{ t('nav_admin_login') }}</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>معلومات التواصل</h4>
+          <h4>{{ t('footer_contact') }}</h4>
           <ul>
             <li style="color: var(--text-secondary); display:flex; gap:0.55rem; align-items:center;">
               <i data-lucide="mail" width="16" height="16"></i>
@@ -185,7 +189,7 @@
 
       <div class="yc-footer-bottom">
         <span>© 2026 {{ site_settings.footer_copyright }}</span>
-        <span>منصة مبنية بهندسة معيارية • Flask + PostgreSQL</span>
+        <span>{{ t('footer_stack') }}</span>
       </div>
     </div>
   </footer>

@@ -18,10 +18,15 @@
     {% if inquiry.subject %}<div><strong>الموضوع:</strong> {{ inquiry.subject }}</div>{% endif %}
     <div style="background:var(--bg-surface-subtle); padding:1rem; border-radius:12px; white-space:pre-line;">{{ inquiry.message }}</div>
 
-    <form method="post" action="{{ url_for('admin.inquiry_delete', inquiry_id=inquiry.id) }}" onsubmit="return confirm('تأكيد حذف الطلب نهائياً؟');" style="margin-top:0.5rem;">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف الطلب</button>
-    </form>
+    <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.5rem;">
+      <a href="{{ url_for('admin.inquiry_quote_pdf', inquiry_id=inquiry.id) }}" class="yc-btn yc-btn-primary yc-btn-sm">
+        <i data-lucide="file-down" width="15" height="15"></i> تصدير عرض السعر (PDF)
+      </a>
+      <form method="post" action="{{ url_for('admin.inquiry_delete', inquiry_id=inquiry.id) }}" onsubmit="return confirm('تأكيد حذف الطلب نهائياً؟');" style="margin:0;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="yc-btn yc-btn-outline yc-btn-sm" style="color:var(--danger);">حذف الطلب</button>
+      </form>
+    </div>
   </div>
 
   <div style="display:flex; flex-direction:column; gap:1.2rem;">

@@ -53,7 +53,9 @@ def create_app(config_name: str = "development") -> Flask:
             text = text.replace("\n", "<br>")
         return Markup(text)
 
-    # Context processor for global site settings, social links, unread inquiries count
+    # Context processor for global site settings, social links, unread inquiries count, i18n
+    from app.services.i18n import get_current_lang, get_dir, translate
+
     @app.context_processor
     def inject_globals():
         settings = get_settings_dict()
@@ -63,10 +65,14 @@ def create_app(config_name: str = "development") -> Flask:
             unread_inquiries_count = Inquiry.query.filter_by(is_read=False).count()
         except Exception:
             pass
+        lang = get_current_lang()
         return {
             "site_settings": settings,
             "social_links": social_links,
             "unread_inquiries_count": unread_inquiries_count,
+            "lang": lang,
+            "text_dir": get_dir(lang),
+            "t": translate,
         }
 
     # Security response headers

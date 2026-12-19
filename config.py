@@ -75,6 +75,10 @@ class BaseConfig:
     MAIL_DEFAULT_SENDER = os.environ.get("MAIL_DEFAULT_SENDER", "noreply@yemencode.example")
     MAIL_NOTIFY_ADMIN_EMAIL = os.environ.get("MAIL_NOTIFY_ADMIN_EMAIL", "")
 
+    # Optional Instant Notifications (Telegram Bot)
+    TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
 
 class DevelopmentConfig(BaseConfig):
     DEBUG = True

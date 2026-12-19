@@ -31,24 +31,24 @@
     <div class="yc-hero-center">
       <span class="yc-badge">
         <span class="yc-pulse-dot" aria-hidden="true"></span>
-        {{ site_settings.hero_badge or 'حلول برمجية وتقنية متكاملة' }}
+        {{ t('hero_badge') }}
       </span>
       <h1 class="yc-hero-title">
-        نحوّل أفكارك إلى
-        <span class="yc-gradient-text">حلول برمجية</span>
-        تصنع الفرق
+        {{ t('hero_title_pre') }}
+        <span class="yc-gradient-text">{{ t('hero_title_accent') }}</span>
+        {{ t('hero_title_post') }}
       </h1>
       <p class="yc-hero-subtitle">
-        نطور أنظمة ذكية وحلولاً رقمية متكاملة تساعد الشركات والأعمال على النمو والتطور.
+        {{ t('hero_subtitle') }}
       </p>
       <div class="yc-hero-cta">
         <a href="{{ url_for('public.products') }}" class="yc-btn yc-btn-primary">
           <i data-lucide="layers" width="18" height="18"></i>
-          استكشف منتجاتنا
+          {{ t('hero_cta_products') }}
         </a>
         <a href="{{ url_for('public.custom_project') }}" class="yc-btn yc-btn-glass">
           <i data-lucide="rocket" width="18" height="18"></i>
-          ابدأ مشروعك معنا
+          {{ t('hero_cta_start') }}
         </a>
       </div>
     </div>
@@ -57,46 +57,46 @@
     <div class="yc-float-deck">
       <div class="yc-float-card">
         <div class="yc-float-top">
-          <span class="yc-float-label">الأنظمة البرمجية</span>
+          <span class="yc-float-label">{{ t('deck_systems') }}</span>
           <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
             <i data-lucide="cpu" width="17" height="17"></i>
           </span>
         </div>
         <div class="yc-float-value">{{ featured_products | length }}</div>
-        <span style="font-size:0.82rem; color:var(--text-muted);">منتجات معروضة جاهزة للتخصيص</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">{{ t('deck_systems_sub') }}</span>
       </div>
 
       <div class="yc-float-card">
         <div class="yc-float-top">
-          <span class="yc-float-label">الخدمات التقنية</span>
+          <span class="yc-float-label">{{ t('deck_services') }}</span>
           <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
             <i data-lucide="sparkles" width="17" height="17"></i>
           </span>
         </div>
         <div class="yc-float-value">{{ services | length }}</div>
-        <span style="font-size:0.82rem; color:var(--text-muted);">تخصصات تطوير واستشارات</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">{{ t('deck_services_sub') }}</span>
       </div>
 
       <div class="yc-float-card">
         <div class="yc-float-top">
-          <span class="yc-float-label">المشاريع المعروضة</span>
+          <span class="yc-float-label">{{ t('deck_projects') }}</span>
           <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
             <i data-lucide="briefcase" width="17" height="17"></i>
           </span>
         </div>
         <div class="yc-float-value">{{ projects | length }}</div>
-        <span style="font-size:0.82rem; color:var(--text-muted);">نماذج وأعمال في المعرض</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">{{ t('deck_projects_sub') }}</span>
       </div>
 
       <div class="yc-float-card">
         <div class="yc-float-top">
-          <span class="yc-float-label">مؤشر الخبرة</span>
+          <span class="yc-float-label">{{ t('deck_satisfaction') }}</span>
           <span class="yc-icon-box" style="width:36px; height:36px; border-radius:11px;">
             <i data-lucide="activity" width="17" height="17"></i>
           </span>
         </div>
         <div class="yc-float-value">{{ site_settings.stats_satisfaction }}</div>
-        <span style="font-size:0.82rem; color:var(--text-muted);">معدل رضا العملاء المستهدف</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">{{ t('deck_satisfaction_sub') }}</span>
       </div>
     </div>
   </div>

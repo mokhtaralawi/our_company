@@ -10,6 +10,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    session,
     url_for,
 )
 from sqlalchemy import or_
@@ -27,7 +28,8 @@ from app.models import (
     Service,
     Testimonial,
 )
-from app.services.mail import send_inquiry_notification
+from app.services.notifications import dispatch_inquiry_notifications
+from app.services.i18n import SUPPORTED_LANGS
 from app.services.seo import build_seo_context, organization_schema, product_schema
 from app.services.settings import get_settings_dict
 
@@ -86,8 +88,22 @@ def _create_inquiry_from_form(form: InquiryForm, default_type: str = "general", 
     )
     db.session.add(inquiry)
     db.session.commit()
-    send_inquiry_notification(inquiry)
+    dispatch_inquiry_notifications(inquiry)
     return inquiry, False
+
+
+@public_bp.route("/lang/<lang_code>")
+def set_language(lang_code: str):
+    if lang_code not in SUPPORTED_LANGS:
+        lang_code = "ar"
+    session["lang"] = lang_code
+    next_url = request.referrer or url_for("public.index")
+    # Only allow same-host redirects
+    if not next_url.startswith("/") and not next_url.startswith(request.host_url):
+        next_url = url_for("public.index")
+    resp = redirect(next_url)
+    resp.set_cookie("yc_lang", lang_code, max_age=365 * 24 * 3600, samesite="Lax", httponly=False)
+    return resp
 
 
 @public_bp.route("/")

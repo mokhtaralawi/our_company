@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timedelta, timezone
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, send_file, url_for
 from flask_login import current_user, login_required
 from sqlalchemy import func, or_
 from app.auth.decorators import admin_access_required, permission_required
@@ -50,7 +50,8 @@ from app.models import (
 )
 from app.services.audit import log_activity
 from app.services.media import MediaUploadError, delete_media_files, save_uploaded_image
-from app.services.settings import DEFAULT_SETTINGS, set_setting
+from app.services.pdf_quote import build_inquiry_quote_pdf
+from app.services.settings import DEFAULT_SETTINGS, get_settings_dict, set_setting
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -849,6 +850,21 @@ def inquiry_detail(inquiry_id: int):
         inquiry=inquiry,
         status_form=status_form,
         note_form=note_form,
+    )
+
+
+@admin_bp.route("/inquiries/<int:inquiry_id>/quote.pdf")
+@login_required
+@permission_required("inquiries.manage")
+def inquiry_quote_pdf(inquiry_id: int):
+    inquiry = Inquiry.query.get_or_404(inquiry_id)
+    pdf_buffer = build_inquiry_quote_pdf(inquiry, get_settings_dict())
+    log_activity("inquiry.quote_pdf", f"تصدير عرض سعر PDF للطلب {inquiry.reference_code}", "inquiry", inquiry.id, commit=True)
+    return send_file(
+        pdf_buffer,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"quote_{inquiry.reference_code}.pdf",
     )
 
 
